@@ -121,6 +121,7 @@ mod private {
     impl Sealed for mods::comments::GetModComments<'_> {}
     impl Sealed for mods::comments::UpdateModCommentKarma<'_> {}
     impl Sealed for mods::dependencies::AddModDependencies<'_> {}
+    impl Sealed for mods::dependencies::GetModDependants<'_> {}
     impl Sealed for mods::dependencies::GetModDependencies<'_> {}
     impl Sealed for mods::events::GetModEvents<'_> {}
     impl Sealed for mods::events::GetModsEvents<'_> {}

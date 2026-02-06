@@ -152,6 +152,10 @@ pub enum Route {
         game_id: GameId,
         mod_id: ModId,
     },
+    GetModDependants {
+        game_id: GameId,
+        mod_id: ModId,
+    },
     GetModDependencies {
         game_id: GameId,
         mod_id: ModId,
@@ -266,6 +270,7 @@ impl Route {
             | Self::GetMod { .. }
             | Self::GetModComment { .. }
             | Self::GetModComments { .. }
+            | Self::GetModDependants { .. }
             | Self::GetModDependencies { .. }
             | Self::GetModEvents { .. }
             | Self::GetModMetadata { .. }
@@ -355,6 +360,7 @@ impl Route {
             | Self::GetMod { .. }
             | Self::GetModComment { .. }
             | Self::GetModComments { .. }
+            | Self::GetModDependants { .. }
             | Self::GetModDependencies { .. }
             | Self::GetModEvents { .. }
             | Self::GetModMetadata { .. }
@@ -449,6 +455,7 @@ impl Route {
             | Self::GetMod { game_id, .. }
             | Self::GetModComment { game_id, .. }
             | Self::GetModComments { game_id, .. }
+            | Self::GetModDependants { game_id, .. }
             | Self::GetModDependencies { game_id, .. }
             | Self::GetModEvents { game_id, .. }
             | Self::GetModMetadata { game_id, .. }
@@ -559,6 +566,9 @@ impl fmt::Display for Path {
             Route::AddModComment { game_id, mod_id }
             | Route::GetModComments { game_id, mod_id } => {
                 path!(f; "/games/", game_id, "/mods/", mod_id, "/comments")
+            }
+            Route::GetModDependants { game_id, mod_id } => {
+                path!(f; "/games/", game_id, "/mods/", mod_id, "/dependants")
             }
             Route::AddModDependencies { game_id, mod_id }
             | Route::DeleteModDependencies { game_id, mod_id } => {

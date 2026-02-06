@@ -150,6 +150,21 @@ pub struct Dependency {
     pub date_added: Timestamp,
 }
 
+/// See the [Mod Dependant Object](https://docs.mod.io/restapiref/#mod-dependants-object) docs for more
+/// information.
+#[derive(Debug, Deserialize)]
+#[non_exhaustive]
+pub struct Dependant {
+    pub mod_id: ModId,
+    pub name: String,
+    pub name_id: String,
+    pub status: Status,
+    pub visible: Visibility,
+    pub date_added: Timestamp,
+    pub date_updated: Timestamp,
+    pub logo: Logo,
+}
+
 /// See the [Mod Media Object](https://docs.mod.io/restapiref/#mod-media-object) docs for more
 /// information.
 #[derive(Debug, Deserialize)]

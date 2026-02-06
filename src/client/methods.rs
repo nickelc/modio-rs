@@ -20,7 +20,7 @@ use crate::request::mods::comments::{
     UpdateModCommentKarma,
 };
 use crate::request::mods::dependencies::{
-    AddModDependencies, DeleteModDependencies, GetModDependencies,
+    AddModDependencies, DeleteModDependencies, GetModDependants, GetModDependencies,
 };
 use crate::request::mods::events::{GetModEvents, GetModsEvents};
 use crate::request::mods::media::{AddModMedia, DeleteModMedia, ReorderModMedia};
@@ -332,6 +332,11 @@ impl Client {
 }
 
 impl Client {
+    /// Get all mods depending on a mod.
+    pub const fn get_mod_dependants(&self, game_id: GameId, mod_id: ModId) -> GetModDependants<'_> {
+        GetModDependants::new(self, game_id, mod_id)
+    }
+
     /// Get all dependencies a mod has selected.
     pub const fn get_mod_dependencies(
         &self,
