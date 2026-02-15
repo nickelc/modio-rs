@@ -4,51 +4,50 @@ use std::collections::BTreeMap;
 use std::fmt;
 
 macro_rules! filter {
-    ($type:ident, $name:ident, $value:expr) => {
-        static $name: &str = $value;
-        pub struct $type;
-    };
     (
         $(#[$outer:meta])*
-        $type:ident, $name:ident, $value:expr, $($x:tt),*) => {
-        static $name: &str = $value;
+        $type:ident, $name:literal, $($x:tt),*
+    ) => {
         $(#[$outer])*
         pub struct $type;
-        $(
-            __impl_filter!($x, $type, $name);
-        )*
 
-        impl crate::request::filter::sealed::FilterPriv for $type {}
+        const _: () = {
+            static NAME: &str = $name;
+            $(
+                __impl_filter!($x, $type);
+            )*
+            impl crate::request::filter::sealed::FilterPriv for $type {}
+        };
     };
 }
 
 /// macros: `__impl_filter_*` {{{
 macro_rules! __impl_filter {
-    (Eq, $type:ident, $name:ident) => {
-        __impl_filter_eq!($type, $name);
+    (Eq, $type:ident) => {
+        __impl_filter_eq!($type);
     };
-    (NotEq, $type:ident, $name:ident) => {
-        __impl_filter_ne!($type, $name);
+    (NotEq, $type:ident) => {
+        __impl_filter_ne!($type);
     };
-    (Like, $type:ident, $name:ident) => {
-        __impl_filter_like!($type, $name);
+    (Like, $type:ident) => {
+        __impl_filter_like!($type);
     };
-    (In, $type:ident, $name:ident) => {
-        __impl_filter_in!($type, $name);
+    (In, $type:ident) => {
+        __impl_filter_in!($type);
     };
-    (Cmp, $type:ident, $name:ident) => {
-        __impl_filter_cmp!($type, $name);
+    (Cmp, $type:ident) => {
+        __impl_filter_cmp!($type);
     };
-    (Bit, $type:ident, $name:ident) => {
-        __impl_filter_bit!($type, $name);
+    (Bit, $type:ident) => {
+        __impl_filter_bit!($type);
     };
-    (OrderBy, $type:ident, $name:ident) => {
-        __impl_filter_order_by!($type, $name);
+    (OrderBy, $type:ident) => {
+        __impl_filter_order_by!($type);
     };
 }
 
 macro_rules! __impl_filter_eq {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::Eq for $type {
             fn eq<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -56,14 +55,14 @@ macro_rules! __impl_filter_eq {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::Equals;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_ne {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::NotEq for $type {
             fn ne<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -71,14 +70,14 @@ macro_rules! __impl_filter_ne {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::Not;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_like {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::Like for $type {
             fn like<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -86,7 +85,7 @@ macro_rules! __impl_filter_like {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::Like;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
 
@@ -97,14 +96,14 @@ macro_rules! __impl_filter_like {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::NotLike;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_in {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::In for $type {
             fn _in<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -112,7 +111,7 @@ macro_rules! __impl_filter_in {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::In;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
 
@@ -123,14 +122,14 @@ macro_rules! __impl_filter_in {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::NotIn;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_cmp {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::Cmp for $type {
             fn le<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -138,7 +137,7 @@ macro_rules! __impl_filter_cmp {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::Max;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
 
             fn ge<T, V>(value: V) -> crate::request::filter::Filter
@@ -147,7 +146,7 @@ macro_rules! __impl_filter_cmp {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::Min;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
 
             fn gt<T, V>(value: V) -> crate::request::filter::Filter
@@ -156,7 +155,7 @@ macro_rules! __impl_filter_cmp {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::GreaterThan;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
 
             fn lt<T, V>(value: V) -> crate::request::filter::Filter
@@ -165,14 +164,14 @@ macro_rules! __impl_filter_cmp {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::SmallerThan;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_bit {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::BitwiseAnd for $type {
             fn bit_and<T, V>(value: V) -> crate::request::filter::Filter
             where
@@ -180,21 +179,21 @@ macro_rules! __impl_filter_bit {
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
                 let op = crate::request::filter::Operator::BitwiseAnd;
-                crate::request::filter::Filter::new($name, op, value)
+                crate::request::filter::Filter::new(NAME, op, value)
             }
         }
     };
 }
 
 macro_rules! __impl_filter_order_by {
-    ($type:ty, $name:expr) => {
+    ($type:ty) => {
         impl crate::request::filter::OrderBy for $type {
             fn asc() -> crate::request::filter::Filter {
-                crate::request::filter::Filter::new_order_by_asc($name)
+                crate::request::filter::Filter::new_order_by_asc(NAME)
             }
 
             fn desc() -> crate::request::filter::Filter {
-                crate::request::filter::Filter::new_order_by_desc($name)
+                crate::request::filter::Filter::new_order_by_desc(NAME)
             }
         }
     };
@@ -217,18 +216,18 @@ pub mod prelude {
     pub use super::Filter;
     pub use super::OneOrMany;
 
-    filter!(Fulltext, _Q, "_q", Eq);
-    filter!(Id, ID, "id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Name, NAME, "name", Eq, NotEq, Like, In, OrderBy);
-    filter!(NameId, NAME_ID, "name_id", Eq, NotEq, Like, In, OrderBy);
-    filter!(ModId, MOD_ID, "mod_id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Status, STATUS, "status", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateAdded, DATE_ADDED, "date_added", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateUpdated, DATE_UPDATED, "date_updated", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateLive, DATE_LIVE, "date_live", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Fulltext, "_q", Eq);
+    filter!(Id, "id", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Name, "name", Eq, NotEq, Like, In, OrderBy);
+    filter!(NameId, "name_id", Eq, NotEq, Like, In, OrderBy);
+    filter!(ModId, "mod_id", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Status, "status", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(DateAdded, "date_added", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(DateUpdated, "date_updated", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(DateLive, "date_live", Eq, NotEq, In, Cmp, OrderBy);
     filter!(
         /// Unique id of the user who has ownership of the objects.
-        SubmittedBy, SUBMITTED_BY, "submitted_by", Eq, NotEq, In, Cmp, OrderBy
+        SubmittedBy, "submitted_by", Eq, NotEq, In, Cmp, OrderBy
     );
 
     /// Create a `Filter` with a limit to paginate through results.
@@ -619,12 +618,9 @@ mod test {
     fn filters() {
         use super::prelude::*;
 
-        filter!(GameId, GAME_ID, "game_id", Eq, NotEq, Like, In, Cmp, OrderBy);
-        filter!(NameId, NAME_ID, "name_id", Eq, NotEq, Like, In, Cmp, OrderBy);
-        filter!(BitOption, BIT_OPTION, "bit_option", Bit);
-
-        assert_eq!(GAME_ID, "game_id");
-        assert_eq!(NAME_ID, "name_id");
+        filter!(GameId, "game_id", Eq, NotEq, Like, In, Cmp, OrderBy);
+        filter!(NameId, "name_id", Eq, NotEq, Like, In, Cmp, OrderBy);
+        filter!(BitOption, "bit_option", Bit);
 
         let f = GameId::eq(1);
         assert_eq!(f.to_string(), r#"{"game_id":"1"}"#);
@@ -671,7 +667,7 @@ mod test {
         use super::prelude::*;
         use super::*;
 
-        filter!(GameId, GAME_ID, "game_id", Eq);
+        filter!(GameId, "game_id", Eq);
 
         let f = GameId::eq(1).and(custom_filter("foo", Operator::Equals, "bar"));
         assert_eq!(f.to_string(), r#"{"foo":"bar","game_id":"1"}"#);

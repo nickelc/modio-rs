@@ -91,19 +91,19 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::SubmittedBy;
 
-    filter!(GameId, GAME_ID, "game_id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Visible, VISIBLE, "visible", Eq);
-    filter!(MaturityOption, MATURITY_OPTION, "maturity_option", Eq, Cmp, Bit);
-    filter!(Summary, SUMMARY, "summary", Like);
-    filter!(Description, DESCRIPTION, "description", Like);
-    filter!(Homepage, HOMEPAGE, "homepage_url", Eq, NotEq, Like, In);
-    filter!(Modfile, MODFILE, "modfile", Eq, NotEq, In, Cmp);
-    filter!(MetadataBlob, METADATA_BLOB, "metadata_blob", Eq, NotEq, Like);
-    filter!(MetadataKVP, METADATA_KVP, "metadata_kvp", Eq, NotEq, Like);
-    filter!(Tags, TAGS, "tags", Eq, NotEq, Like, In);
+    filter!(GameId, "game_id", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Visible, "visible", Eq);
+    filter!(MaturityOption, "maturity_option", Eq, Cmp, Bit);
+    filter!(Summary, "summary", Like);
+    filter!(Description, "description", Like);
+    filter!(Homepage, "homepage_url", Eq, NotEq, Like, In);
+    filter!(Modfile, "modfile", Eq, NotEq, In, Cmp);
+    filter!(MetadataBlob, "metadata_blob", Eq, NotEq, Like);
+    filter!(MetadataKVP, "metadata_kvp", Eq, NotEq, Like);
+    filter!(Tags, "tags", Eq, NotEq, Like, In);
 
-    filter!(Downloads, DOWNLOADS, "downloads", OrderBy);
-    filter!(Popular, POPULAR, "popular", OrderBy);
-    filter!(Ratings, RATINGS, "ratings", OrderBy);
-    filter!(Subscribers, SUBSCRIBERS, "subscribers", OrderBy);
+    filter!(Downloads, "downloads", OrderBy);
+    filter!(Popular, "popular", OrderBy);
+    filter!(Ratings, "ratings", OrderBy);
+    filter!(Subscribers, "subscribers", OrderBy);
 }

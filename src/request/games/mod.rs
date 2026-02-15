@@ -73,14 +73,14 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::SubmittedBy;
 
-    filter!(Summary, SUMMARY, "summary", Eq, NotEq, Like);
-    filter!(InstructionsUrl, INSTRUCTIONS_URL, "instructions_url", Eq, NotEq, In, Like);
-    filter!(UgcName, UGC_NAME, "ugc_name", Eq, NotEq, In, Like);
-    filter!(PresentationOption, PRESENTATION_OPTION, "presentation_option", Eq, NotEq, In, Cmp, Bit);
-    filter!(SubmissionOption, SUBMISSION_OPTION, "submission_option", Eq, NotEq, In, Cmp, Bit);
-    filter!(CurationOption, CURATION_OPTION, "curation_option", Eq, NotEq, In, Cmp, Bit);
-    filter!(CommunityOptions, COMMUNITY_OPTIONS, "community_options", Eq, NotEq, In, Cmp, Bit);
-    filter!(RevenueOptions, REVENUE_OPTIONS, "revenue_options", Eq, NotEq, In, Cmp, Bit);
-    filter!(ApiAccessOptions, API_ACCESS_OPTIONS, "api_access_options", Eq, NotEq, In, Cmp, Bit);
-    filter!(MaturityOptions, MATURITY_OPTIONS, "maturity_options", Eq, NotEq, In, Cmp, Bit);
+    filter!(Summary, "summary", Eq, NotEq, Like);
+    filter!(InstructionsUrl, "instructions_url", Eq, NotEq, In, Like);
+    filter!(UgcName, "ugc_name", Eq, NotEq, In, Like);
+    filter!(PresentationOption, "presentation_option", Eq, NotEq, In, Cmp, Bit);
+    filter!(SubmissionOption, "submission_option", Eq, NotEq, In, Cmp, Bit);
+    filter!(CurationOption, "curation_option", Eq, NotEq, In, Cmp, Bit);
+    filter!(CommunityOptions, "community_options", Eq, NotEq, In, Cmp, Bit);
+    filter!(RevenueOptions, "revenue_options", Eq, NotEq, In, Cmp, Bit);
+    filter!(ApiAccessOptions, "api_access_options", Eq, NotEq, In, Cmp, Bit);
+    filter!(MaturityOptions, "maturity_options", Eq, NotEq, In, Cmp, Bit);
 }

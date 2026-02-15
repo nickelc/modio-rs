@@ -34,9 +34,9 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::ModId;
 
-    filter!(Popularity, POPULARITY, "popularity_rank_position", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Downloads, DOWNLOADS, "downloads_total", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Subscribers, SUBSCRIBERS, "subscribers_total", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(RatingsPositive, RATINGS_POSITIVE, "ratings_positive", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(RatingsNegative, RATINGS_NEGATIVE, "ratings_negative", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Popularity, "popularity_rank_position", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Downloads, "downloads_total", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Subscribers, "subscribers_total", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(RatingsPositive, "ratings_positive", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(RatingsNegative, "ratings_negative", Eq, NotEq, In, Cmp, OrderBy);
 }
