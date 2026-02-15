@@ -229,6 +229,10 @@ pub mod prelude {
         /// Unique id of the user who has ownership of the objects.
         SubmittedBy, "submitted_by", Eq, NotEq, In, Cmp, OrderBy
     );
+    filter!(
+        /// Display name of the user who has ownership of the objects.
+        SubmittedByDisplayName, "submitted_by_display_name", Eq, NotEq, Like, In, OrderBy
+    );
 
     /// Create a `Filter` with a limit to paginate through results.
     ///
