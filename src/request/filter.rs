@@ -469,8 +469,6 @@ impl fmt::Display for Filter {
     }
 }
 
-impl sealed::FilterPriv for Filter {}
-
 #[doc(hidden)]
 impl serde::ser::Serialize for Filter {
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
