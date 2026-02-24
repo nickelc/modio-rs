@@ -23,6 +23,9 @@ macro_rules! filter {
 
 /// macros: `__impl_filter_*` {{{
 macro_rules! __impl_filter {
+    (Contains, $type:ident) => {
+        __impl_filter_contains!($type);
+    };
     (Eq, $type:ident) => {
         __impl_filter_eq!($type);
     };
@@ -43,6 +46,21 @@ macro_rules! __impl_filter {
     };
     (OrderBy, $type:ident) => {
         __impl_filter_order_by!($type);
+    };
+}
+
+macro_rules! __impl_filter_contains {
+    ($type:ty) => {
+        impl crate::request::filter::Contains for $type {
+            fn contains<T, V>(value: V) -> Filter
+            where
+                T: std::fmt::Display,
+                V: Into<crate::request::filter::OneOrMany<T>>,
+            {
+                let op = crate::request::filter::Operator::Equals;
+                crate::request::filter::Filter::new(NAME, op, value)
+            }
+        }
     };
 }
 
@@ -207,6 +225,7 @@ macro_rules! __impl_filter_order_by {
 #[rustfmt::skip]
 pub mod prelude {
     pub use super::BitwiseAnd;
+    pub use super::Contains;
     pub use super::Cmp;
     pub use super::OrderBy;
     pub use super::{Eq, NotEq};
@@ -216,7 +235,7 @@ pub mod prelude {
     pub use super::Filter;
     pub use super::OneOrMany;
 
-    filter!(Fulltext, "_q", Eq);
+    filter!(Fulltext, "_q", Contains);
     filter!(Id, "id", Eq, NotEq, In, Cmp, OrderBy);
     filter!(Name, "name", Eq, NotEq, Like, In, OrderBy);
     filter!(NameId, "name_id", Eq, NotEq, Like, In, OrderBy);
@@ -259,6 +278,10 @@ pub mod prelude {
 
 pub(crate) mod sealed {
     pub trait FilterPriv {}
+}
+
+pub trait Contains: sealed::FilterPriv {
+    fn contains<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait Eq: sealed::FilterPriv {
@@ -615,6 +638,14 @@ impl<T: fmt::Display> From<Vec<T>> for OneOrMany<T> {
 
 #[cfg(test)]
 mod test {
+    use super::prelude::*;
+
+    #[test]
+    fn fulltext() {
+        let f = Fulltext::contains("foo");
+        assert_eq!(f.to_string(), r#"{"_q":"foo"}"#);
+    }
+
     #[test]
     #[allow(dead_code)]
     fn filters() {
