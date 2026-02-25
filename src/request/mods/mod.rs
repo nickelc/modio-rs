@@ -91,16 +91,16 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::SubmittedBy;
 
-    filter!(GameId, "game_id", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(GameId, "game_id", Eq, In, Cmp, OrderBy);
     filter!(Visible, "visible", Eq);
     filter!(MaturityOption, "maturity_option", Eq, Cmp, Bit);
     filter!(Summary, "summary", Like);
     filter!(Description, "description", Like);
-    filter!(Homepage, "homepage_url", Eq, NotEq, Like, In);
-    filter!(Modfile, "modfile", Eq, NotEq, In, Cmp);
-    filter!(MetadataBlob, "metadata_blob", Eq, NotEq, Like);
-    filter!(MetadataKVP, "metadata_kvp", Eq, NotEq, Like);
-    filter!(Tags, "tags", Eq, NotEq, Like, In);
+    filter!(Homepage, "homepage_url", Eq, Like, In);
+    filter!(Modfile, "modfile", Eq, In, Cmp);
+    filter!(MetadataBlob, "metadata_blob", Eq, Like);
+    filter!(MetadataKVP, "metadata_kvp", Eq, Like);
+    filter!(Tags, "tags", Eq, Like, In);
 
     filter!(Downloads, "downloads", OrderBy);
     filter!(Popular, "popular", OrderBy);

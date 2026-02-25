@@ -29,9 +29,6 @@ macro_rules! __impl_filter {
     (Eq, $type:ident) => {
         __impl_filter_eq!($type);
     };
-    (NotEq, $type:ident) => {
-        __impl_filter_ne!($type);
-    };
     (Like, $type:ident) => {
         __impl_filter_like!($type);
     };
@@ -75,13 +72,7 @@ macro_rules! __impl_filter_eq {
                 let op = crate::request::filter::Operator::Equals;
                 crate::request::filter::Filter::new(NAME, op, value)
             }
-        }
-    };
-}
 
-macro_rules! __impl_filter_ne {
-    ($type:ty) => {
-        impl crate::request::filter::NotEq for $type {
             fn ne<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
@@ -105,9 +96,7 @@ macro_rules! __impl_filter_like {
                 let op = crate::request::filter::Operator::Like;
                 crate::request::filter::Filter::new(NAME, op, value)
             }
-        }
 
-        impl crate::request::filter::NotLike for $type {
             fn not_like<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
@@ -131,9 +120,7 @@ macro_rules! __impl_filter_in {
                 let op = crate::request::filter::Operator::In;
                 crate::request::filter::Filter::new(NAME, op, value)
             }
-        }
 
-        impl crate::request::filter::NotIn for $type {
             fn not_in<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
@@ -228,29 +215,29 @@ pub mod prelude {
     pub use super::Contains;
     pub use super::Cmp;
     pub use super::OrderBy;
-    pub use super::{Eq, NotEq};
-    pub use super::{In, NotIn};
-    pub use super::{Like, NotLike};
+    pub use super::Eq;
+    pub use super::In;
+    pub use super::Like;
 
     pub use super::Filter;
     pub use super::OneOrMany;
 
     filter!(Fulltext, "_q", Contains);
-    filter!(Id, "id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Name, "name", Eq, NotEq, Like, In, OrderBy);
-    filter!(NameId, "name_id", Eq, NotEq, Like, In, OrderBy);
-    filter!(ModId, "mod_id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(Status, "status", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateAdded, "date_added", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateUpdated, "date_updated", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(DateLive, "date_live", Eq, NotEq, In, Cmp, OrderBy);
+    filter!(Id, "id", Eq, In, Cmp, OrderBy);
+    filter!(Name, "name", Eq, Like, In, OrderBy);
+    filter!(NameId, "name_id", Eq, Like, In, OrderBy);
+    filter!(ModId, "mod_id", Eq, In, Cmp, OrderBy);
+    filter!(Status, "status", Eq, In, Cmp, OrderBy);
+    filter!(DateAdded, "date_added", Eq, In, Cmp, OrderBy);
+    filter!(DateUpdated, "date_updated", Eq, In, Cmp, OrderBy);
+    filter!(DateLive, "date_live", Eq, In, Cmp, OrderBy);
     filter!(
         /// Unique id of the user who has ownership of the objects.
-        SubmittedBy, "submitted_by", Eq, NotEq, In, Cmp, OrderBy
+        SubmittedBy, "submitted_by", Eq, In, Cmp, OrderBy
     );
     filter!(
         /// Display name of the user who has ownership of the objects.
-        SubmittedByDisplayName, "submitted_by_display_name", Eq, NotEq, Like, In, OrderBy
+        SubmittedByDisplayName, "submitted_by_display_name", Eq, Like, In, OrderBy
     );
 
     /// Create a `Filter` with a limit to paginate through results.
@@ -287,9 +274,7 @@ pub trait Contains: sealed::FilterPriv {
 pub trait Eq: sealed::FilterPriv {
     /// Creates [`Equals`](Operator::Equals) filter.
     fn eq<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
-}
 
-pub trait NotEq: sealed::FilterPriv {
     /// Creates [`Not`](Operator::Not) filter.
     fn ne<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
@@ -297,19 +282,15 @@ pub trait NotEq: sealed::FilterPriv {
 pub trait Like: sealed::FilterPriv {
     /// Creates [`Like`](Operator::Like) filter.
     fn like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
-}
 
-pub trait NotLike: sealed::FilterPriv {
-    /// Creates [`NotLike`](Operator::Like) filter.
+    /// Creates [`NotLike`](Operator::NotLike) filter.
     fn not_like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait In: sealed::FilterPriv {
     /// Creates [`In`](Operator::In) filter.
     fn _in<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
-}
 
-pub trait NotIn: sealed::FilterPriv {
     /// Creates [`NotIn`](Operator::NotIn) filter.
     fn not_in<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
@@ -651,8 +632,8 @@ mod test {
     fn filters() {
         use super::prelude::*;
 
-        filter!(GameId, "game_id", Eq, NotEq, Like, In, Cmp, OrderBy);
-        filter!(NameId, "name_id", Eq, NotEq, Like, In, Cmp, OrderBy);
+        filter!(GameId, "game_id", Eq, Like, In, Cmp, OrderBy);
+        filter!(NameId, "name_id", Eq, Like, In, Cmp, OrderBy);
         filter!(BitOption, "bit_option", Bit);
 
         let f = GameId::eq(1);

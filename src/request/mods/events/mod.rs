@@ -38,6 +38,6 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::ModId;
 
-    filter!(UserId, "user_id", Eq, NotEq, In, Cmp, OrderBy);
-    filter!(EventType, "event_type", Eq, NotEq, In, OrderBy);
+    filter!(UserId, "user_id", Eq, In, Cmp, OrderBy);
+    filter!(EventType, "event_type", Eq, In, OrderBy);
 }
