@@ -23,7 +23,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Create a mod filter for `id` in (1043, 1041), limited to 30 results
     // and ordered by `id` desc.
-    let filter = Id::_in(vec![1043, 1041])
+    let filter = Id::eq_any(vec![1043, 1041])
         .limit(30)
         .offset(0)
         .order_by(Id::desc());

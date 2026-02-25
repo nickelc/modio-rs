@@ -114,7 +114,7 @@ pub mod filters {
     /// use modio::request::filter::prelude::*;
     /// use modio::request::user::filters::subscriptions::Id;
     ///
-    /// let filter = Id::_in(vec![1, 2]).order_by(Id::desc());
+    /// let filter = Id::eq_any(vec![1, 2]).order_by(Id::desc());
     /// ```
     pub mod subscriptions {
         #[doc(inline)]
@@ -193,7 +193,7 @@ pub mod filters {
     /// use modio::request::user::filters::ratings::DateAdded;
     /// use modio::request::user::filters::ratings::Rating;
     ///
-    /// let filter = GameId::_in(vec![1, 2]).order_by(DateAdded::desc());
+    /// let filter = GameId::eq_any(vec![1, 2]).order_by(DateAdded::desc());
     ///
     /// let filter = Rating::positive().order_by(DateAdded::desc());
     /// ```

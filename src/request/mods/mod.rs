@@ -66,7 +66,7 @@ pub use submit_mod_rating::SubmitModRating;
 /// use modio::request::mods::filters::GameId;
 /// use modio::request::mods::filters::Tags;
 ///
-/// let filter = Id::_in(vec![1, 2]).order_by(Id::desc());
+/// let filter = Id::eq_any(vec![1, 2]).order_by(Id::desc());
 ///
 /// let filter = GameId::eq(6).and(Tags::eq("foobar")).limit(10);
 /// ```

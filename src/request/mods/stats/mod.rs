@@ -27,7 +27,7 @@ pub use get_mods_stats::GetModsStats;
 /// use modio::request::filter::prelude::*;
 /// use modio::request::mods::stats::filters::{ModId, Popularity};
 ///
-/// let filter = ModId::_in(vec![1, 2]).order_by(Popularity::desc());
+/// let filter = ModId::eq_any(vec![1, 2]).order_by(Popularity::desc());
 /// ```
 #[rustfmt::skip]
 pub mod filters {

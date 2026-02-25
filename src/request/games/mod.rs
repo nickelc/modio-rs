@@ -50,7 +50,7 @@ pub use get_games::GetGames;
 /// use modio::request::filter::prelude::*;
 /// use modio::request::games::filters::Id;
 ///
-/// let filter = Id::_in(vec![1, 2]).order_by(Id::desc());
+/// let filter = Id::eq_any(vec![1, 2]).order_by(Id::desc());
 /// ```
 #[rustfmt::skip]
 pub mod filters {

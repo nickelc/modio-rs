@@ -112,7 +112,7 @@ macro_rules! __impl_filter_like {
 macro_rules! __impl_filter_in {
     ($type:ty) => {
         impl crate::request::filter::In for $type {
-            fn _in<T, V>(value: V) -> crate::request::filter::Filter
+            fn eq_any<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
@@ -121,7 +121,7 @@ macro_rules! __impl_filter_in {
                 crate::request::filter::Filter::new(NAME, op, value)
             }
 
-            fn not_in<T, V>(value: V) -> crate::request::filter::Filter
+            fn ne_all<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
@@ -289,10 +289,10 @@ pub trait Like: sealed::FilterPriv {
 
 pub trait In: sealed::FilterPriv {
     /// Creates [`In`](Operator::In) filter.
-    fn _in<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn eq_any<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
     /// Creates [`NotIn`](Operator::NotIn) filter.
-    fn not_in<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn ne_all<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait Cmp: sealed::FilterPriv {
@@ -639,7 +639,7 @@ mod test {
         let f = GameId::eq(1);
         assert_eq!(f.to_string(), r#"{"game_id":"1"}"#);
 
-        let f = GameId::_in(vec![1, 2]).and(NameId::like("foobar*"));
+        let f = GameId::eq_any(vec![1, 2]).and(NameId::like("foobar*"));
         assert_eq!(
             f.to_string(),
             r#"{"game_id-in":"1,2","name_id-lk":"foobar*"}"#
