@@ -59,12 +59,12 @@ pub mod filters {
     #[doc(inline)]
     pub use crate::request::filter::prelude::DateAdded;
 
-    filter!(DateScanned, "date_scanned", Eq, In, Cmp);
-    filter!(VirusStatus, "virus_status", Eq, In, Cmp);
-    filter!(VirusPositive, "virus_positive", Eq, In, Cmp);
-    filter!(Filesize, "filesize", Eq, In, Cmp, OrderBy);
-    filter!(Filehash, "filehash", Eq, In, Like);
-    filter!(Filename, "filename", Eq, In, Like);
-    filter!(Version, "version", Eq, In, Like, OrderBy);
-    filter!(Changelog, "changelog", Eq, In, Like);
+    filter!(DateScanned("date_scanned") => [Eq, In, Cmp]);
+    filter!(VirusStatus("virus_status") => [Eq, In, Cmp]);
+    filter!(VirusPositive("virus_positive") => [Eq, In, Cmp]);
+    filter!(Filesize("filesize") => [Eq, In, Cmp, OrderBy]);
+    filter!(Filehash("filehash") => [Eq, In, Like]);
+    filter!(Filename("filename") => [Eq, In, Like]);
+    filter!(Version("version") => [Eq, In, Like, OrderBy]);
+    filter!(Changelog("changelog") => [Eq, In, Like]);
 }

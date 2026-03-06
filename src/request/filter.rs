@@ -6,42 +6,46 @@ use std::fmt;
 macro_rules! filter {
     (
         $(#[$outer:meta])*
-        $type:ident, $name:literal, $($x:tt),*
+        $type:ident($name:literal) => [$($tt:tt)*]
     ) => {
         $(#[$outer])*
         pub struct $type;
 
         const _: () = {
             static NAME: &str = $name;
-            $(
-                __impl_filter!($x, $type);
-            )*
+
+            __impl_filter_traits!($type [$($tt)*]);
+
             impl crate::request::filter::sealed::FilterPriv for $type {}
         };
     };
 }
 
 /// macros: `__impl_filter_*` {{{
-macro_rules! __impl_filter {
-    (Contains, $type:ident) => {
+macro_rules! __impl_filter_traits {
+    ($type:ident [$($trait:ident),*]) => {
+        $(__impl_filter_traits!($type, $trait);)*
+    };
+
+    ($type:ident, Contains) => {
         __impl_filter_contains!($type);
     };
-    (Eq, $type:ident) => {
+    ($type:ident, Eq) => {
         __impl_filter_eq!($type);
     };
-    (Like, $type:ident) => {
+    ($type:ident, Like) => {
         __impl_filter_like!($type);
     };
-    (In, $type:ident) => {
+    ($type:ident, In) => {
         __impl_filter_in!($type);
     };
-    (Cmp, $type:ident) => {
+    ($type:ident, Cmp) => {
         __impl_filter_cmp!($type);
     };
-    (Bit, $type:ident) => {
+    ($type:ident, Bit) => {
         __impl_filter_bit!($type);
     };
-    (OrderBy, $type:ident) => {
+    ($type:ident, OrderBy) => {
         __impl_filter_order_by!($type);
     };
 }
@@ -222,22 +226,22 @@ pub mod prelude {
     pub use super::Filter;
     pub use super::OneOrMany;
 
-    filter!(Fulltext, "_q", Contains);
-    filter!(Id, "id", Eq, In, Cmp, OrderBy);
-    filter!(Name, "name", Eq, Like, In, OrderBy);
-    filter!(NameId, "name_id", Eq, Like, In, OrderBy);
-    filter!(ModId, "mod_id", Eq, In, Cmp, OrderBy);
-    filter!(Status, "status", Eq, In, Cmp, OrderBy);
-    filter!(DateAdded, "date_added", Eq, In, Cmp, OrderBy);
-    filter!(DateUpdated, "date_updated", Eq, In, Cmp, OrderBy);
-    filter!(DateLive, "date_live", Eq, In, Cmp, OrderBy);
+    filter!(Fulltext("_q") => [Contains]);
+    filter!(Id("id") => [Eq, In, Cmp, OrderBy]);
+    filter!(Name("name") => [Eq, Like, In, OrderBy]);
+    filter!(NameId("name_id") => [Eq, Like, In, OrderBy]);
+    filter!(ModId("mod_id") => [Eq, In, Cmp, OrderBy]);
+    filter!(Status("status") => [Eq, In, Cmp, OrderBy]);
+    filter!(DateAdded("date_added") => [Eq, In, Cmp, OrderBy]);
+    filter!(DateUpdated("date_updated") => [Eq, In, Cmp, OrderBy]);
+    filter!(DateLive("date_live") => [Eq, In, Cmp, OrderBy]);
     filter!(
         /// Unique id of the user who has ownership of the objects.
-        SubmittedBy, "submitted_by", Eq, In, Cmp, OrderBy
+        SubmittedBy("submitted_by") => [Eq, In, Cmp, OrderBy]
     );
     filter!(
         /// Display name of the user who has ownership of the objects.
-        SubmittedByDisplayName, "submitted_by_display_name", Eq, Like, In, OrderBy
+        SubmittedByDisplayName("submitted_by_display_name") => [Eq, Like, In, OrderBy]
     );
 
     /// Create a `Filter` with a limit to paginate through results.
@@ -632,9 +636,9 @@ mod test {
     fn filters() {
         use super::prelude::*;
 
-        filter!(GameId, "game_id", Eq, Like, In, Cmp, OrderBy);
-        filter!(NameId, "name_id", Eq, Like, In, Cmp, OrderBy);
-        filter!(BitOption, "bit_option", Bit);
+        filter!(GameId("game_id") => [Eq, Like, In, Cmp, OrderBy]);
+        filter!(NameId("name_id") => [Eq, Like, In, Cmp, OrderBy]);
+        filter!(BitOption("bit_option") => [Bit]);
 
         let f = GameId::eq(1);
         assert_eq!(f.to_string(), r#"{"game_id":"1"}"#);
@@ -681,7 +685,7 @@ mod test {
         use super::prelude::*;
         use super::*;
 
-        filter!(GameId, "game_id", Eq);
+        filter!(GameId("game_id") => [Eq]);
 
         let f = GameId::eq(1).and(custom_filter("foo", Operator::Equals, "bar"));
         assert_eq!(f.to_string(), r#"{"foo":"bar","game_id":"1"}"#);

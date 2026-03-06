@@ -70,7 +70,7 @@ pub mod filters {
         #[doc(inline)]
         pub use crate::request::mods::events::filters::EventType;
 
-        filter!(GameId, "game_id", Eq, In, Cmp, OrderBy);
+        filter!(GameId("game_id") => [Eq, In, Cmp, OrderBy]);
     }
 
     /// Subscriptions filters and sorting.
@@ -203,9 +203,9 @@ pub mod filters {
         #[doc(inline)]
         pub use crate::request::filter::prelude::ModId;
 
-        filter!(GameId, "game_id", Eq, In, Cmp, OrderBy);
-        filter!(Rating, "rating", Eq, In, Cmp, OrderBy);
-        filter!(DateAdded, "date_added", Eq, In, Cmp, OrderBy);
+        filter!(GameId("game_id") => [Eq, In, Cmp, OrderBy]);
+        filter!(Rating("rating") => [Eq, In, Cmp, OrderBy]);
+        filter!(DateAdded("date_added") => [Eq, In, Cmp, OrderBy]);
 
         impl Rating {
             pub fn positive() -> Filter {
