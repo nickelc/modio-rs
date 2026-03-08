@@ -58,8 +58,7 @@ macro_rules! __impl_filter_contains {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Equals;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).eq(value)
             }
         }
     };
@@ -73,8 +72,7 @@ macro_rules! __impl_filter_eq {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Equals;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).eq(value)
             }
 
             fn ne<T, V>(value: V) -> crate::request::filter::Filter
@@ -82,8 +80,7 @@ macro_rules! __impl_filter_eq {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Not;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).ne(value)
             }
         }
     };
@@ -97,8 +94,7 @@ macro_rules! __impl_filter_like {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Like;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).like(value)
             }
 
             fn not_like<T, V>(value: V) -> crate::request::filter::Filter
@@ -106,8 +102,7 @@ macro_rules! __impl_filter_like {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::NotLike;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).not_like(value)
             }
         }
     };
@@ -121,8 +116,7 @@ macro_rules! __impl_filter_in {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::In;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).eq_any(value)
             }
 
             fn ne_all<T, V>(value: V) -> crate::request::filter::Filter
@@ -130,8 +124,7 @@ macro_rules! __impl_filter_in {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::NotIn;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).ne_all(value)
             }
         }
     };
@@ -145,8 +138,7 @@ macro_rules! __impl_filter_cmp {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Max;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).le(value)
             }
 
             fn ge<T, V>(value: V) -> crate::request::filter::Filter
@@ -154,8 +146,7 @@ macro_rules! __impl_filter_cmp {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::Min;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).ge(value)
             }
 
             fn gt<T, V>(value: V) -> crate::request::filter::Filter
@@ -163,8 +154,7 @@ macro_rules! __impl_filter_cmp {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::GreaterThan;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).gt(value)
             }
 
             fn lt<T, V>(value: V) -> crate::request::filter::Filter
@@ -172,8 +162,7 @@ macro_rules! __impl_filter_cmp {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::SmallerThan;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).lt(value)
             }
         }
     };
@@ -187,8 +176,7 @@ macro_rules! __impl_filter_bit {
                 T: std::fmt::Display,
                 V: Into<crate::request::filter::OneOrMany<T>>,
             {
-                let op = crate::request::filter::Operator::BitwiseAnd;
-                crate::request::filter::Filter::new(NAME, op, value)
+                crate::request::filter::builder(NAME).bit_and(value)
             }
         }
     };
@@ -198,11 +186,11 @@ macro_rules! __impl_filter_order_by {
     ($type:ty) => {
         impl crate::request::filter::OrderBy for $type {
             fn asc() -> crate::request::filter::Filter {
-                crate::request::filter::Filter::new_order_by_asc(NAME)
+                crate::request::filter::builder(NAME).asc()
             }
 
             fn desc() -> crate::request::filter::Filter {
-                crate::request::filter::Filter::new_order_by_desc(NAME)
+                crate::request::filter::builder(NAME).desc()
             }
         }
     };
@@ -276,45 +264,45 @@ pub trait Contains: sealed::FilterPriv {
 }
 
 pub trait Eq: sealed::FilterPriv {
-    /// Creates [`Equals`](Operator::Equals) filter.
+    /// Creates `=` filter.
     fn eq<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`Not`](Operator::Not) filter.
+    /// Creates `-not=` filter.
     fn ne<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait Like: sealed::FilterPriv {
-    /// Creates [`Like`](Operator::Like) filter.
+    /// Creates `-lk=` filter.
     fn like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`NotLike`](Operator::NotLike) filter.
+    /// Creates `-not-lk=` filter.
     fn not_like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait In: sealed::FilterPriv {
-    /// Creates [`In`](Operator::In) filter.
+    /// Creates `-in=` filter.
     fn eq_any<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`NotIn`](Operator::NotIn) filter.
+    /// Creates `-not-in=` filter.
     fn ne_all<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait Cmp: sealed::FilterPriv {
-    /// Creates [`Max`](Operator::Max) filter.
+    /// Creates `-max=` filter.
     fn le<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`SmallerThan`](Operator::SmallerThan) filter.
+    /// Creates `-st=` filter.
     fn lt<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`Min`](Operator::Min) filter.
+    /// Creates `-min=` filter.
     fn ge<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 
-    /// Creates [`GreaterThan`](Operator::GreaterThan) filter.
+    /// Creates `-gt=` filter.
     fn gt<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
 pub trait BitwiseAnd: sealed::FilterPriv {
-    /// Creates [`BitwiseAnd`](Operator::BitwiseAnd) filter.
+    /// Creates `-bitwise-and=` filter.
     fn bit_and<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
 }
 
@@ -329,41 +317,100 @@ pub trait OrderBy: sealed::FilterPriv {
 /// Create a custom `Filter`.
 ///
 /// ```
-/// use modio::request::filter::{custom_filter, Operator};
+/// use modio::request::filter::{builder, Filter};
 ///
-/// let filter = custom_filter("foo", Operator::Equals, "bar");
-///
-/// let filter = custom_filter(String::from("bar"), Operator::Equals, "foo");
+/// let filter: Filter = builder("foo").eq("bar");
 /// ```
-pub fn custom_filter<S, T, V>(name: S, op: Operator, value: V) -> Filter
-where
-    S: Into<Cow<'static, str>>,
-    T: fmt::Display,
-    V: Into<OneOrMany<T>>,
-{
-    Filter::new(name, op, value)
+///
+/// ## Create a custom sorting `Filter` in ascending order.
+///
+/// ```
+/// use modio::request::filter::builder;
+///
+/// let filter = builder("foo").like("bar*").order_by(builder("foo").asc());
+/// ```
+///
+/// ## Create a custom sorting `Filter` in descending order.
+///
+/// ```
+/// use modio::request::filter::builder;
+///
+/// let filter = builder("foo").like("bar*").order_by(builder("foo").desc());
+/// ```
+pub fn builder<S: Into<Cow<'static, str>>>(name: S) -> Builder {
+    Builder { name: name.into() }
 }
 
-/// Create a custom sorting `Filter` in ascending order.
-///
-/// ```
-/// use modio::request::filter::{custom_filter, custom_order_by_asc, Operator};
-///
-/// let filter = custom_filter("foo", Operator::Like, "bar*").order_by(custom_order_by_asc("foo"));
-/// ```
-pub fn custom_order_by_asc<S: Into<Cow<'static, str>>>(name: S) -> Filter {
-    Filter::new_order_by_asc(name)
+/// Builder for custom filters.
+pub struct Builder {
+    name: Cow<'static, str>,
 }
 
-/// Create a custom sorting `Filter` in descending order.
-///
-/// ```
-/// use modio::request::filter::{custom_filter, custom_order_by_desc, Operator};
-///
-/// let filter = custom_filter("foo", Operator::Like, "bar*").order_by(custom_order_by_desc("foo"));
-/// ```
-pub fn custom_order_by_desc<S: Into<Cow<'static, str>>>(name: S) -> Filter {
-    Filter::new_order_by_desc(name)
+impl Builder {
+    /// Creates `=` filter.
+    pub fn eq<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::Equals, value)
+    }
+
+    /// Creates `-not=` filter.
+    pub fn ne<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::Not, value)
+    }
+
+    /// Creates `-lk=` filter.
+    pub fn like<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::Like, value)
+    }
+
+    /// Creates `-not-lk=` filter.
+    pub fn not_like<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::NotLike, value)
+    }
+
+    /// Creates `-in=` filter.
+    pub fn eq_any<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::In, value)
+    }
+
+    /// Creates `-not-in=` filter.
+    pub fn ne_all<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::NotIn, value)
+    }
+
+    /// Creates `-max=` filter.
+    pub fn le<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::Max, value)
+    }
+
+    /// Creates `-st=` filter.
+    pub fn lt<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::SmallerThan, value)
+    }
+
+    /// Creates `-min=` filter.
+    pub fn ge<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::Min, value)
+    }
+
+    /// Creates `-gt=` filter.
+    pub fn gt<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::GreaterThan, value)
+    }
+
+    /// Creates `-bitwise-and=` filter.
+    pub fn bit_and<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+        Filter::new(self.name, Operator::BitwiseAnd, value)
+    }
+
+    /// Creates sorting filter in ascending order.
+    pub fn asc(self) -> Filter {
+        Filter::new_order_by_asc(self.name)
+    }
+
+    /// Creates sorting filter in descending order.
+    pub fn desc(self) -> Filter {
+        Filter::new_order_by_desc(self.name)
+    }
 }
 
 #[derive(Clone, Default)]
@@ -547,7 +594,7 @@ impl serde::ser::Serialize for Sorting {
 ///
 /// See [mod.io docs](https://docs.mod.io/restapiref/#filtering) for more information.
 #[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-pub enum Operator {
+pub(crate) enum Operator {
     /// Equal to (`id=1`)
     Equals,
     /// Not equal to (`id-not=1`)
@@ -687,10 +734,10 @@ mod test {
 
         filter!(GameId("game_id") => [Eq]);
 
-        let f = GameId::eq(1).and(custom_filter("foo", Operator::Equals, "bar"));
+        let f = GameId::eq(1).and(builder("foo").eq("bar"));
         assert_eq!(f.to_string(), r#"{"foo":"bar","game_id":"1"}"#);
 
-        let f = custom_order_by_asc("foo");
+        let f = builder("foo").asc();
         assert_eq!(f.to_string(), r#"{"_sort":"foo"}"#);
     }
 
