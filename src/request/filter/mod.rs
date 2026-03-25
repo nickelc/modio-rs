@@ -189,9 +189,9 @@ impl serde::ser::Serialize for Filter {
         use serde::ser::SerializeMap;
 
         let len = self.filters.len()
-            + self.limit.as_ref().map(|_| 1).unwrap_or_default()
-            + self.offset.as_ref().map(|_| 1).unwrap_or_default()
-            + self.order_by.as_ref().map(|_| 1).unwrap_or_default();
+            + usize::from(self.limit.is_some())
+            + usize::from(self.offset.is_some())
+            + usize::from(self.order_by.is_some());
 
         let mut map = serializer.serialize_map(Some(len))?;
         for ((name, op), value) in &self.filters {
