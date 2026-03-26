@@ -12,7 +12,6 @@ pub use super::Like;
 pub use super::OrderBy;
 
 pub use super::Filter;
-pub use super::OneOrMany;
 
 filter!(Fulltext("_q") => [Contains]);
 filter!(Id("id") => [Eq, In, Cmp, OrderBy]);

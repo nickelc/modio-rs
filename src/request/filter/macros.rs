@@ -50,7 +50,7 @@ macro_rules! __impl_filter_contains {
             fn contains<T, V>(value: V) -> Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).eq(value)
             }
@@ -64,7 +64,7 @@ macro_rules! __impl_filter_eq {
             fn eq<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).eq(value)
             }
@@ -72,7 +72,7 @@ macro_rules! __impl_filter_eq {
             fn ne<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).ne(value)
             }
@@ -86,7 +86,7 @@ macro_rules! __impl_filter_like {
             fn like<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).like(value)
             }
@@ -94,7 +94,7 @@ macro_rules! __impl_filter_like {
             fn not_like<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).not_like(value)
             }
@@ -108,7 +108,7 @@ macro_rules! __impl_filter_in {
             fn eq_any<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).eq_any(value)
             }
@@ -116,7 +116,7 @@ macro_rules! __impl_filter_in {
             fn ne_all<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).ne_all(value)
             }
@@ -130,7 +130,7 @@ macro_rules! __impl_filter_cmp {
             fn le<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).le(value)
             }
@@ -138,7 +138,7 @@ macro_rules! __impl_filter_cmp {
             fn ge<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).ge(value)
             }
@@ -146,7 +146,7 @@ macro_rules! __impl_filter_cmp {
             fn gt<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).gt(value)
             }
@@ -154,7 +154,7 @@ macro_rules! __impl_filter_cmp {
             fn lt<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).lt(value)
             }
@@ -168,7 +168,7 @@ macro_rules! __impl_filter_bit {
             fn bit_and<T, V>(value: V) -> crate::request::filter::Filter
             where
                 T: std::fmt::Display,
-                V: Into<crate::request::filter::OneOrMany<T>>,
+                V: Into<crate::request::filter::Value<T>>,
             {
                 crate::request::filter::builder(NAME).bit_and(value)
             }

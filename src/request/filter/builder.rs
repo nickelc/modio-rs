@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 use std::fmt;
 
-use super::{Filter, OneOrMany, Operator};
+use super::{Filter, Operator, Value};
 
 /// Create a custom `Filter`.
 ///
@@ -37,57 +37,57 @@ pub struct Builder {
 
 impl Builder {
     /// Creates `=` filter.
-    pub fn eq<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn eq<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::Equals, value)
     }
 
     /// Creates `-not=` filter.
-    pub fn ne<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn ne<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::Not, value)
     }
 
     /// Creates `-lk=` filter.
-    pub fn like<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn like<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::Like, value)
     }
 
     /// Creates `-not-lk=` filter.
-    pub fn not_like<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn not_like<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::NotLike, value)
     }
 
     /// Creates `-in=` filter.
-    pub fn eq_any<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn eq_any<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::In, value)
     }
 
     /// Creates `-not-in=` filter.
-    pub fn ne_all<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn ne_all<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::NotIn, value)
     }
 
     /// Creates `-max=` filter.
-    pub fn le<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn le<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::Max, value)
     }
 
     /// Creates `-st=` filter.
-    pub fn lt<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn lt<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::SmallerThan, value)
     }
 
     /// Creates `-min=` filter.
-    pub fn ge<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn ge<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::Min, value)
     }
 
     /// Creates `-gt=` filter.
-    pub fn gt<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn gt<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::GreaterThan, value)
     }
 
     /// Creates `-bitwise-and=` filter.
-    pub fn bit_and<T: fmt::Display, V: Into<OneOrMany<T>>>(self, value: V) -> Filter {
+    pub fn bit_and<T: fmt::Display, V: Into<Value<T>>>(self, value: V) -> Filter {
         Filter::new(self.name, Operator::BitwiseAnd, value)
     }
 

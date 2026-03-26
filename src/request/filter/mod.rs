@@ -6,59 +6,61 @@ use std::fmt;
 mod builder;
 #[macro_use]
 mod macros;
+mod value;
 
 pub use builder::{builder, Builder};
 pub mod prelude;
+pub use value::Value;
 
 pub(crate) mod sealed {
     pub trait FilterPriv {}
 }
 
 pub trait Contains: sealed::FilterPriv {
-    fn contains<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn contains<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait Eq: sealed::FilterPriv {
     /// Creates `=` filter.
-    fn eq<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn eq<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-not=` filter.
-    fn ne<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn ne<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait Like: sealed::FilterPriv {
     /// Creates `-lk=` filter.
-    fn like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn like<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-not-lk=` filter.
-    fn not_like<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn not_like<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait In: sealed::FilterPriv {
     /// Creates `-in=` filter.
-    fn eq_any<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn eq_any<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-not-in=` filter.
-    fn ne_all<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn ne_all<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait Cmp: sealed::FilterPriv {
     /// Creates `-max=` filter.
-    fn le<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn le<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-st=` filter.
-    fn lt<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn lt<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-min=` filter.
-    fn ge<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn ge<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 
     /// Creates `-gt=` filter.
-    fn gt<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn gt<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait BitwiseAnd: sealed::FilterPriv {
     /// Creates `-bitwise-and=` filter.
-    fn bit_and<T: fmt::Display, V: Into<OneOrMany<T>>>(value: V) -> Filter;
+    fn bit_and<T: fmt::Display, V: Into<Value<T>>>(value: V) -> Filter;
 }
 
 pub trait OrderBy: sealed::FilterPriv {
@@ -71,7 +73,7 @@ pub trait OrderBy: sealed::FilterPriv {
 
 #[derive(Clone, Default)]
 pub struct Filter {
-    filters: BTreeMap<(Cow<'static, str>, Operator), OneOrMany<String>>,
+    filters: BTreeMap<(Cow<'static, str>, Operator), Value<String>>,
     order_by: Option<Sorting>,
     limit: Option<usize>,
     offset: Option<usize>,
@@ -82,7 +84,7 @@ impl Filter {
     where
         S: Into<Cow<'static, str>>,
         T: fmt::Display,
-        V: Into<OneOrMany<T>>,
+        V: Into<Value<T>>,
     {
         let mut filters = BTreeMap::new();
         filters.insert((name.into(), op), value.into().to_string());
@@ -195,24 +197,7 @@ impl serde::ser::Serialize for Filter {
 
         let mut map = serializer.serialize_map(Some(len))?;
         for ((name, op), value) in &self.filters {
-            map.serialize_key(&format!("{name}{op}"))?;
-            match value {
-                OneOrMany::One(v) => map.serialize_value(v)?,
-                OneOrMany::Many(v) => {
-                    let mut iter = v.iter().peekable();
-                    let mut value = String::new();
-
-                    while let Some(s) = iter.next() {
-                        value.push_str(s);
-
-                        if iter.peek().is_some() {
-                            value.push(',');
-                        }
-                    }
-
-                    map.serialize_value(&value)?;
-                }
-            }
+            map.serialize_entry(&format!("{name}{op}"), value)?;
         }
         if let Some(ref limit) = self.limit {
             map.serialize_entry("_limit", limit)?;
@@ -290,37 +275,6 @@ impl fmt::Display for Operator {
             Self::GreaterThan => fmt.write_str("-gt"),
             Self::BitwiseAnd => fmt.write_str("-bitwise-and"),
         }
-    }
-}
-
-/// Represents a value or a list of values of a filter.
-#[derive(Clone, Debug)]
-pub enum OneOrMany<T>
-where
-    T: fmt::Display,
-{
-    One(T),
-    Many(Vec<T>),
-}
-
-impl<T: fmt::Display> OneOrMany<T> {
-    fn to_string(&self) -> OneOrMany<String> {
-        match self {
-            Self::One(s) => OneOrMany::One(s.to_string()),
-            Self::Many(s) => OneOrMany::Many(s.iter().map(ToString::to_string).collect()),
-        }
-    }
-}
-
-impl<T: fmt::Display> From<T> for OneOrMany<T> {
-    fn from(from: T) -> OneOrMany<T> {
-        Self::One(from)
-    }
-}
-
-impl<T: fmt::Display> From<Vec<T>> for OneOrMany<T> {
-    fn from(from: Vec<T>) -> OneOrMany<T> {
-        Self::Many(from)
     }
 }
 
