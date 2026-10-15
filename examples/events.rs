@@ -4,8 +4,8 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use tokio::time::{self, Instant};
 
-use modio::request::filter::prelude::*;
 use modio::Client;
+use modio::request::filter::prelude::*;
 
 const TEN_SECS: Duration = Duration::from_secs(10);
 

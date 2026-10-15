@@ -1,10 +1,8 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::games::Game;
 use crate::types::List;
+use crate::types::games::Game;
 use crate::util::{Paginate, Paginator};
 
 /// Get all games the authenticated user added or is a team member of.

@@ -1,5 +1,3 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;

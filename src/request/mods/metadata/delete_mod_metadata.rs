@@ -1,5 +1,4 @@
 use std::collections::BTreeMap;
-use std::future::IntoFuture;
 
 use crate::client::Client;
 use crate::request::{ArrayParams, Output, RequestBuilder, Route};
@@ -75,7 +74,7 @@ impl IntoFuture for DeleteModMetadata<'_> {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_ser_tokens, Token};
+    use serde_test::{Token, assert_ser_tokens};
 
     use super::{ArrayParams, DeleteModMetadataFields, MetadataMap};
 

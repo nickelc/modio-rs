@@ -345,9 +345,9 @@ impl Timestamp {
 #[cfg(test)]
 mod tests {
     use serde_derive::Deserialize;
-    use serde_test::{assert_de_tokens, assert_tokens, Token};
+    use serde_test::{Token, assert_de_tokens, assert_tokens};
 
-    use super::{deserialize_empty_object, Error, EventType, TargetPlatform};
+    use super::{Error, EventType, TargetPlatform, deserialize_empty_object};
 
     #[test]
     fn deserialize_error_no_errors_field() {

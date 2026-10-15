@@ -3,10 +3,10 @@ use std::path::PathBuf;
 use std::process;
 use std::str::FromStr;
 
-use modio::types::files::multipart::UploadSession;
-use modio::util::upload::{self, ContentRange};
-use modio::util::DataFromRequest;
 use modio::Client;
+use modio::types::files::multipart::UploadSession;
+use modio::util::DataFromRequest;
+use modio::util::upload::{self, ContentRange};
 use tokio::fs::File;
 use tokio::io::{AsyncReadExt, BufReader};
 use tokio_util::io::ReaderStream;

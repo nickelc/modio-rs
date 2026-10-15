@@ -132,7 +132,11 @@ impl Form {
         Either::Right(stream.chain(last))
     }
 
-    fn part_stream<T>(&mut self, name: T, part: Part) -> impl Stream<Item = Result<Bytes, Error>>
+    fn part_stream<T>(
+        &mut self,
+        name: T,
+        part: Part,
+    ) -> impl Stream<Item = Result<Bytes, Error>> + use<T>
     where
         T: Into<Cow<'static, str>>,
     {

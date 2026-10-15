@@ -1,11 +1,9 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::List;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::Comment;
-use crate::types::List;
 use crate::util::{Paginate, Paginator};
 
 /// Get all comments posted on a mod profile.

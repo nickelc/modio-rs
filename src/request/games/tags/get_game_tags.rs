@@ -1,11 +1,9 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::List;
 use crate::types::games::TagOption;
 use crate::types::id::GameId;
-use crate::types::List;
 use crate::util::{Paginate, Paginator};
 
 /// Get all tags for the corresponding game, that can be applied to any of its mods.

@@ -1,5 +1,4 @@
 use std::fmt;
-use std::future::IntoFuture;
 
 use bytes::Bytes;
 use futures_util::TryStream;

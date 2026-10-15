@@ -1,12 +1,11 @@
 use std::collections::BTreeMap;
-use std::future::IntoFuture;
 
 use crate::client::Client;
 use crate::request::{ArrayParams, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::Message;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::MetadataMap;
-use crate::types::Message;
 
 /// Add metadata for a mod as searchable key value pairs.
 pub struct AddModMetadata<'a> {
@@ -72,7 +71,7 @@ impl IntoFuture for AddModMetadata<'_> {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_ser_tokens, Token};
+    use serde_test::{Token, assert_ser_tokens};
 
     use super::{AddModMetadataFields, ArrayParams, MetadataMap};
 

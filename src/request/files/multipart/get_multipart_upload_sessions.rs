@@ -1,11 +1,9 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::List;
 use crate::types::files::multipart::UploadSession;
 use crate::types::id::{GameId, ModId};
-use crate::types::List;
 use crate::util::{Paginate, Paginator};
 
 pub struct GetMultipartUploadSessions<'a> {

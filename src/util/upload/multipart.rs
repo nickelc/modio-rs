@@ -1,19 +1,19 @@
 use std::future::{Future, IntoFuture};
 use std::marker::PhantomData;
 use std::pin::Pin;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll, ready};
 
 use bytes::Bytes;
 use futures_util::TryStream;
 
+use crate::Client;
 use crate::request::files::multipart::{
     AddMultipartUploadFile, ContentRange, CreateMultipartUploadSession,
 };
-use crate::types::files::multipart::{UploadId, UploadPart, UploadSession};
 use crate::types::files::File;
+use crate::types::files::multipart::{UploadId, UploadPart, UploadSession};
 use crate::types::id::{GameId, ModId};
 use crate::util::{DataError, DataFromRequest, DataFuture};
-use crate::Client;
 
 use super::Error;
 
@@ -213,7 +213,7 @@ impl<'a> MultipartUploader<'a, Started<'a>> {
                 return Err(match err {
                     DataError::Request(err) => Error::request(err),
                     DataError::Body(err) => Error::body(err),
-                })
+                });
             }
         };
 

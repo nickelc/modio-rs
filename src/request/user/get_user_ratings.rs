@@ -1,10 +1,8 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::mods::Rating;
 use crate::types::List;
+use crate::types::mods::Rating;
 use crate::util::{Paginate, Paginator};
 
 /// Get all mod ratings submitted by the authenticated user.

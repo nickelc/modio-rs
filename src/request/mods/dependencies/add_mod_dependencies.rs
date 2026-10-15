@@ -1,12 +1,10 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;
 use crate::request::{ArrayParams, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::id::{GameId, ModId};
 use crate::types::Message;
+use crate::types::id::{GameId, ModId};
 
 /// Add mod dependencies required by a mod.
 pub struct AddModDependencies<'a> {
@@ -73,7 +71,7 @@ impl IntoFuture for AddModDependencies<'_> {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_ser_tokens, Token};
+    use serde_test::{Token, assert_ser_tokens};
 
     use super::{AddModDependenciesFields, ModId};
 

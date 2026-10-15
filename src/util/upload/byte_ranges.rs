@@ -1,4 +1,4 @@
-use std::iter::{repeat, Chain, Map, Repeat, Zip};
+use std::iter::{Chain, Map, Repeat, Zip, repeat};
 use std::ops::Range;
 
 use super::MULTIPART_FILE_PART_SIZE;

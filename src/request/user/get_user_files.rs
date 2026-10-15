@@ -1,10 +1,8 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::files::File;
 use crate::types::List;
+use crate::types::files::File;
 use crate::util::{Paginate, Paginator};
 
 /// Get all modfiles the authenticated user uploaded.

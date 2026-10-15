@@ -1,18 +1,18 @@
 use std::future::{Future, IntoFuture};
 use std::pin::Pin;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll, ready};
 
 use futures_util::future::Either;
 use http::StatusCode;
 
 use crate::client::Client;
-use crate::request::files::filters::Version;
 use crate::request::files::GetFiles;
+use crate::request::files::filters::Version;
 use crate::request::filter::prelude::*;
 use crate::response::{DataFuture, ResponseFuture};
+use crate::types::List;
 use crate::types::files::File;
 use crate::types::id::{GameId, ModId};
-use crate::types::List;
 use crate::util::download::{Error, ErrorKind, ResolvePolicy};
 
 pin_project_lite::pin_project! {

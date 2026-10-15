@@ -19,9 +19,9 @@ pub use action::{DownloadAction, ResolvePolicy};
 pub use error::{Error, ErrorKind};
 pub use info::Info;
 
+use crate::Client;
 use crate::client::service::{Body, Response};
 use crate::request::body::Body as RequestBody;
-use crate::Client;
 
 /// Extention trait for downloading mod files.
 pub trait Download: private::Sealed {

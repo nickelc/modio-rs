@@ -1,8 +1,8 @@
 use std::env;
 use std::process;
 
-use modio::types::id::Id;
 use modio::Client;
+use modio::types::id::Id;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

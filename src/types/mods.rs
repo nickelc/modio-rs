@@ -7,7 +7,7 @@ use url::Url;
 
 use super::files::File;
 use super::id::{CommentId, EventId, FileId, GameId, MemberId, ModId, ResourceId, UserId};
-use super::{deserialize_empty_object, utils, DeserializeField, MissingField, TargetPlatform};
+use super::{DeserializeField, MissingField, TargetPlatform, deserialize_empty_object, utils};
 use super::{Logo, Status, Timestamp, User};
 
 /// See the [Mod Object](https://docs.mod.io/restapiref/#mod-object) docs for more information.
@@ -631,7 +631,7 @@ newtype_enum! {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_de_tokens, Token};
+    use serde_test::{Token, assert_de_tokens};
 
     use super::{EventType, MetadataMap};
     use crate::types::List;

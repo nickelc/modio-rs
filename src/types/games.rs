@@ -6,7 +6,7 @@ use serde_derive::{Deserialize, Serialize};
 use url::Url;
 
 use super::id::GameId;
-use super::{deserialize_empty_object, utils, DeserializeField, MissingField};
+use super::{DeserializeField, MissingField, deserialize_empty_object, utils};
 use super::{Logo, Status, TargetPlatform, Timestamp};
 
 /// See the [Game Object](https://docs.mod.io/restapiref/#game-object) docs for more information.

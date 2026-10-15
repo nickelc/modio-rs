@@ -1,10 +1,8 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::mods::Mod;
 use crate::types::List;
+use crate::types::mods::Mod;
 use crate::util::{Paginate, Paginator};
 
 /// Get all mods the authenticated user added or is a team member of.

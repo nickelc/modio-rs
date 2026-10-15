@@ -2,9 +2,9 @@ use std::env;
 use std::io::{self, Write};
 use std::process;
 
+use modio::Client;
 use modio::types::id::Id;
 use modio::util::Download;
-use modio::Client;
 
 fn prompt(prompt: &str) -> io::Result<u64> {
     print!("{}", prompt);

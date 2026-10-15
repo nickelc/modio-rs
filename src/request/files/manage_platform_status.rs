@@ -1,13 +1,11 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::TargetPlatform;
 use crate::types::files::File;
 use crate::types::id::{FileId, GameId, ModId};
-use crate::types::TargetPlatform;
 
 /// Manage the platform status of a particular modfile.
 pub struct ManagePlatformStatus<'a> {

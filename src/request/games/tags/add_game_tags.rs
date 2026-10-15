@@ -1,13 +1,11 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;
 use crate::request::{ArrayParams, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::Message;
 use crate::types::games::TagType;
 use crate::types::id::GameId;
-use crate::types::Message;
 
 /// Add tags which can by applied to mod profiles.
 pub struct AddGameTags<'a> {
@@ -84,7 +82,7 @@ impl IntoFuture for AddGameTags<'_> {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_ser_tokens, Token};
+    use serde_test::{Token, assert_ser_tokens};
 
     use super::{AddGameTagsFields, TagType};
 

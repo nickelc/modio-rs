@@ -1,7 +1,7 @@
 use serde_derive::Deserialize;
 use url::Url;
 
-use super::{utils, Timestamp};
+use super::{Timestamp, utils};
 
 /// See the [Access Token Object](https://docs.mod.io/restapiref/#access-token-object) docs for more
 /// information.

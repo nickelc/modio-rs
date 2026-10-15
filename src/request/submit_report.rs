@@ -1,12 +1,10 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::id::ResourceId;
 use crate::types::Message;
+use crate::types::id::ResourceId;
 
 /// Report a game, guide, mod or user.
 pub struct SubmitReport<'a> {

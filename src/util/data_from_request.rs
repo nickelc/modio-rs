@@ -1,13 +1,13 @@
 use std::fmt;
 use std::future::{Future, IntoFuture};
 use std::pin::Pin;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll, ready};
 
 use futures_util::future::Either;
 use serde::de::DeserializeOwned;
 
-use crate::response::{self, BodyError, ResponseFuture};
 use crate::Error;
+use crate::response::{self, BodyError, ResponseFuture};
 
 /// Extension trait for typed request builder objects.
 ///

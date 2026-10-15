@@ -8,7 +8,7 @@ mod builder;
 mod macros;
 mod value;
 
-pub use builder::{builder, Builder};
+pub use builder::{Builder, builder};
 pub mod prelude;
 pub use value::Value;
 

@@ -7,7 +7,7 @@ use url::Url;
 use crate::types::{DeserializeField, MissingField, TargetPlatform};
 
 use super::id::{FileId, ModId};
-use super::{utils, Timestamp};
+use super::{Timestamp, utils};
 
 /// See the [Modfile Object](https://docs.mod.io/restapiref/#modfile-object) docs for more information.
 #[derive(Debug)]

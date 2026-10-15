@@ -1,11 +1,9 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::List;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::Dependency;
-use crate::types::List;
 use crate::util::{Paginate, Paginator};
 
 /// Get all dependencies a mod has selected.

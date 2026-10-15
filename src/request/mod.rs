@@ -2,7 +2,7 @@
 
 use bytes::Bytes;
 use futures_util::TryStream;
-use http::header::{HeaderName, HeaderValue, CONTENT_LENGTH, CONTENT_TYPE};
+use http::header::{CONTENT_LENGTH, CONTENT_TYPE, HeaderName, HeaderValue};
 use http::request::Builder;
 use serde::ser::Serialize;
 

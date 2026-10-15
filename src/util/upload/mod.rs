@@ -8,7 +8,7 @@ mod multipart;
 pub const MULTIPART_FILE_PART_SIZE: u64 = 50 * 1024 * 1024;
 
 pub use crate::request::files::multipart::ContentRange;
-pub use byte_ranges::{byte_ranges, ByteRanges};
+pub use byte_ranges::{ByteRanges, byte_ranges};
 pub use error::{Error, ErrorKind};
 pub use multipart::MultipartUploader;
 

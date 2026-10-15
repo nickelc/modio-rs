@@ -3,7 +3,7 @@ use std::marker::PhantomData;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use http::{header, StatusCode};
+use http::{StatusCode, header};
 
 use super::{ErrorResponseFuture, Output, Response};
 use crate::client;

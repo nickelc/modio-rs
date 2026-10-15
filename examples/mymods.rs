@@ -1,8 +1,8 @@
 use std::env;
 use std::process;
 
-use modio::request::filter::prelude::*;
 use modio::Client;
+use modio::request::filter::prelude::*;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

@@ -7,6 +7,7 @@ use hyper_util::client::legacy::{Builder, Client as LegacyClient};
 use hyper_util::rt::TokioExecutor;
 use tower::buffer::{self, Buffer};
 use tower::{Service, ServiceBuilder};
+use tower_http::ServiceBuilderExt;
 #[cfg(feature = "trace")]
 use tower_http::classify::{NeverClassifyEos, ServerErrorsFailureClass};
 use tower_http::compression::{Compression, CompressionBody};
@@ -15,12 +16,11 @@ use tower_http::follow_redirect;
 use tower_http::follow_redirect::policy::{And, FilterCredentials, Limited};
 #[cfg(feature = "trace")]
 use tower_http::trace::{HttpMakeClassifier, ResponseBody, Trace, TraceLayer};
-use tower_http::ServiceBuilderExt;
 
 use super::conn::{self, Connector};
 
 use crate::error::{self, Error};
-use crate::request::{body, Request};
+use crate::request::{Request, body};
 
 #[cfg(not(feature = "trace"))]
 type Client = LegacyClient<Connector, body::Body>;

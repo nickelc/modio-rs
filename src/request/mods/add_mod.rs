@@ -1,4 +1,3 @@
-use std::future::IntoFuture;
 use std::path::Path;
 
 use serde_derive::Serialize;

@@ -59,10 +59,9 @@ impl fmt::Display for Error {
             ErrorKind::Request => fmt.write_str("request failed"),
             ErrorKind::Body => fmt.write_str("failed to load response body"),
             ErrorKind::Io => fmt.write_str("IO error"),
-            ErrorKind::ModNotFound { game_id, mod_id } => write!(
-                fmt,
-                "Mod {{id: {mod_id}, game_id: {game_id}}} not found.",
-            ),
+            ErrorKind::ModNotFound { game_id, mod_id } => {
+                write!(fmt, "Mod {{id: {mod_id}, game_id: {game_id}}} not found.")
+            }
             ErrorKind::FileNotFound {
                 game_id,
                 mod_id,

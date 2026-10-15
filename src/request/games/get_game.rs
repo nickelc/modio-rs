@@ -1,5 +1,3 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;

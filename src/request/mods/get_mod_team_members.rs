@@ -1,11 +1,9 @@
-use std::future::IntoFuture;
-
 use crate::client::Client;
 use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
+use crate::types::List;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::TeamMember;
-use crate::types::List;
 
 /// Get all users that are part of a mod team.
 pub struct GetModTeamMembers<'a> {

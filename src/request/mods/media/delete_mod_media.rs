@@ -1,5 +1,3 @@
-use std::future::IntoFuture;
-
 use serde_derive::Serialize;
 
 use crate::client::Client;
@@ -87,7 +85,7 @@ impl IntoFuture for DeleteModMedia<'_> {
 
 #[cfg(test)]
 mod tests {
-    use serde_test::{assert_ser_tokens, Token};
+    use serde_test::{Token, assert_ser_tokens};
 
     use super::DeleteModMediaFields;
 

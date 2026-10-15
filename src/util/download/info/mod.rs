@@ -1,14 +1,14 @@
 use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll, ready};
 
 use pin_project_lite::pin_project;
 use url::Url;
 
+use crate::Client;
 use crate::types::files::File;
 use crate::types::id::FileId;
-use crate::Client;
 
 use super::{DownloadAction, Error};
 

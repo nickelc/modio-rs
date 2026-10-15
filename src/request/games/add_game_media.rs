@@ -1,12 +1,11 @@
-use std::future::IntoFuture;
 use std::path::Path;
 
 use crate::client::Client;
 use crate::request::multipart::{Form, Part};
 use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
-use crate::types::id::GameId;
 use crate::types::Message;
+use crate::types::id::GameId;
 
 /// Update new media to a game.
 pub struct AddGameMedia<'a> {

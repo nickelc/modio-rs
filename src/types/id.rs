@@ -254,8 +254,8 @@ impl<T> Serialize for Id<T> {
 mod tests {
     use std::str::FromStr;
 
-    use super::marker::*;
     use super::Id;
+    use super::marker::*;
 
     #[test]
     fn from_str() {

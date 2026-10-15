@@ -7,7 +7,7 @@ mod logout;
 /// External authentication providers for [`ExternalAuth`].
 pub mod external {
     pub use super::external_auth::{
-        Discord, EpicGames, Google, MetaQuest, OpenID, Steam, Switch, Xbox, PSN,
+        Discord, EpicGames, Google, MetaQuest, OpenID, PSN, Steam, Switch, Xbox,
     };
 
     pub(crate) use super::external_auth::Provider;

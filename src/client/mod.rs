@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use http::header::{Entry, HeaderMap, HeaderValue, AUTHORIZATION, CONTENT_TYPE};
+use http::header::{AUTHORIZATION, CONTENT_TYPE, Entry, HeaderMap, HeaderValue};
 use http::uri::Uri;
 use serde::ser::Serialize;
 

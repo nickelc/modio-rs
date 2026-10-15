@@ -3,6 +3,7 @@ use std::path::Path;
 use bytes::Bytes;
 use futures_util::TryStream;
 
+use crate::request::SubmitReport;
 use crate::request::auth::external::Provider;
 use crate::request::auth::{EmailExchange, EmailRequest, ExternalAuth, GetTerms, Logout};
 use crate::request::files::multipart::{
@@ -35,7 +36,6 @@ use crate::request::user::{
     GetAuthenticatedUser, GetMutedUsers, GetUserEvents, GetUserFiles, GetUserGames, GetUserMods,
     GetUserRatings, GetUserSubscriptions, MuteUser, UnmuteUser,
 };
-use crate::request::SubmitReport;
 use crate::types::files::multipart::UploadId;
 use crate::types::games::TagType;
 use crate::types::id::{CommentId, FileId, GameId, ModId, ResourceId, UserId};
