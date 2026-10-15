@@ -97,7 +97,7 @@ impl Client {
             (Some(TokenRequired(true)), None) => return Err(error::token_required()),
         }
 
-        if let Some(filter) = parts.extensions.get::<Filter>() {
+        if let Some(filter) = parts.extensions.get() {
             uri.filter(filter)?;
         }
 
