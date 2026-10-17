@@ -1,5 +1,8 @@
+use std::fmt;
+
 use crate::client::Client;
-use crate::request::{Filter, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Filter, Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::List;
 use crate::types::id::{GameId, ModId};
@@ -29,16 +32,27 @@ impl<'a> GetModTeamMembers<'a> {
     }
 }
 
+impl Route for GetModTeamMembers<'_> {
+    type Params = (GameId, ModId);
+
+    const METHOD: http::Method = http::Method::GET;
+    const TOKEN_REQUIRED: bool = false;
+
+    fn params(&self) -> Self::Params {
+        (self.game_id, self.mod_id)
+    }
+
+    fn path((game_id, mod_id): &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods/", mod_id, "/team")
+    }
+}
+
 impl IntoFuture for GetModTeamMembers<'_> {
     type Output = Output<List<TeamMember>>;
     type IntoFuture = ResponseFuture<List<TeamMember>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::GetModTeamMembers {
-            game_id: self.game_id,
-            mod_id: self.mod_id,
-        };
-        let mut builder = RequestBuilder::from_route(&route);
+        let mut builder = RequestBuilder::from_route2::<Self>(self.params());
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }
@@ -46,5 +60,17 @@ impl IntoFuture for GetModTeamMembers<'_> {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        GetModTeamMembers<'_>;
+        params(GameId::new(1), ModId::new(2))
+        route(GetModTeamMembers { game_id: GameId::new(1), mod_id: ModId::new(2) })
+        path("/games/1/mods/2/team")
     }
 }

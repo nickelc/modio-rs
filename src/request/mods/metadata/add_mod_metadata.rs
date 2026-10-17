@@ -1,7 +1,10 @@
+use std::fmt;
+
 use std::collections::BTreeMap;
 
 use crate::client::Client;
-use crate::request::{ArrayParams, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{ArrayParams, Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::Message;
 use crate::types::id::{GameId, ModId};
@@ -51,18 +54,29 @@ impl<'a> AddModMetadata<'a> {
     }
 }
 
+impl Route for AddModMetadata<'_> {
+    type Params = (GameId, ModId);
+
+    const METHOD: http::Method = http::Method::POST;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        (self.game_id, self.mod_id)
+    }
+
+    fn path((game_id, mod_id): &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods/", mod_id, "/metadatakvp")
+    }
+}
+
 impl IntoFuture for AddModMetadata<'_> {
     type Output = Output<Message>;
     type IntoFuture = ResponseFuture<Message>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::AddModMetadata {
-            game_id: self.game_id,
-            mod_id: self.mod_id,
-        };
         let metadata = self.fields.flatten();
         let form = ArrayParams::new("metadata[]", &metadata);
-        match RequestBuilder::from_route(&route).form(&form) {
+        match RequestBuilder::from_route2::<Self>(self.params()).form(&form) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
@@ -73,7 +87,14 @@ impl IntoFuture for AddModMetadata<'_> {
 mod tests {
     use serde_test::{Token, assert_ser_tokens};
 
-    use super::{AddModMetadataFields, ArrayParams, MetadataMap};
+    use super::*;
+
+    route_test! {
+        AddModMetadata<'_>;
+        params(GameId::new(1), ModId::new(2))
+        route(AddModMetadata { game_id: GameId::new(1), mod_id: ModId::new(2) })
+        path("/games/1/mods/2/metadatakvp")
+    }
 
     #[test]
     pub fn serialize_fields() {

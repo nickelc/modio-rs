@@ -5,7 +5,8 @@ use futures_util::TryStream;
 use http::header::CONTENT_RANGE;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::files::multipart::{UploadId, UploadPart};
 use crate::types::id::{GameId, ModId};
@@ -57,6 +58,22 @@ impl fmt::Display for ContentRange {
     }
 }
 
+impl<S> Route for AddMultipartUploadPart<'_, S> {
+    type Params = (GameId, ModId, UploadId);
+
+    const METHOD: http::Method = http::Method::PUT;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        (self.game_id, self.mod_id, self.upload_id)
+    }
+
+    #[rustfmt::skip]
+    fn path((game_id, mod_id, upload_id): &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods/", mod_id, "/files/multipart?upload_id=", upload_id)
+    }
+}
+
 impl<S> IntoFuture for AddMultipartUploadPart<'_, S>
 where
     S: TryStream + Send + 'static,
@@ -67,17 +84,28 @@ where
     type IntoFuture = ResponseFuture<UploadPart>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::AddMultipartUploadPart {
-            game_id: self.game_id,
-            mod_id: self.mod_id,
-            upload_id: self.upload_id,
-        };
-
         let range = self.range.to_string();
-        let builder = RequestBuilder::from_route(&route).header(CONTENT_RANGE, range);
+        let builder =
+            RequestBuilder::from_route2::<Self>(self.params()).header(CONTENT_RANGE, range);
         match builder.stream(self.stream) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        AddMultipartUploadPart<'_, ()>;
+        params(GameId::new(1), ModId::new(2), UploadId::nil())
+        route(AddMultipartUploadPart {
+            game_id: GameId::new(1),
+            mod_id: ModId::new(2),
+            upload_id: UploadId::nil(),
+        })
+        path("/games/1/mods/2/files/multipart?upload_id=00000000-0000-0000-0000-000000000000")
     }
 }

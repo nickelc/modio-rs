@@ -5,6 +5,7 @@ use http::{Method, Uri};
 use crate::types::files::multipart::UploadId;
 use crate::types::id::{CommentId, FileId, GameId, ModId, UserId};
 
+#[allow(dead_code)]
 #[derive(Clone, Copy, Debug)]
 #[non_exhaustive]
 pub enum Route {

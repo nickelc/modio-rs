@@ -1,7 +1,10 @@
+use std::fmt;
+
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{ArrayParams, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{ArrayParams, Output, RequestBuilder};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::GameId;
 
@@ -53,15 +56,27 @@ impl<'a> DeleteGameTags<'a> {
     }
 }
 
+impl Route for DeleteGameTags<'_> {
+    type Params = GameId;
+
+    const METHOD: http::Method = http::Method::DELETE;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        self.game_id
+    }
+
+    fn path(game_id: &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/tags")
+    }
+}
+
 impl IntoFuture for DeleteGameTags<'_> {
     type Output = Output<NoContent>;
     type IntoFuture = ResponseFuture<NoContent>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::DeleteGameTags {
-            game_id: self.game_id,
-        };
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<Self>(self.params()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
@@ -72,7 +87,14 @@ impl IntoFuture for DeleteGameTags<'_> {
 mod tests {
     use serde_test::{Token, assert_ser_tokens};
 
-    use super::DeleteGameTagsFields;
+    use super::*;
+
+    route_test! {
+        DeleteGameTags<'_>;
+        params(GameId::new(1))
+        route(DeleteGameTags { game_id: GameId::new(1) })
+        path("/games/1/tags")
+    }
 
     #[test]
     pub fn serialize_fields() {

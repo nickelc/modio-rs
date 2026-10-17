@@ -1,5 +1,8 @@
+use std::fmt;
+
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::files::File;
 use crate::types::id::{FileId, GameId, ModId};
@@ -28,19 +31,45 @@ impl<'a> GetFile<'a> {
     }
 }
 
+impl Route for GetFile<'_> {
+    type Params = (GameId, ModId, FileId);
+
+    const METHOD: http::Method = http::Method::GET;
+    const TOKEN_REQUIRED: bool = false;
+
+    fn params(&self) -> Self::Params {
+        (self.game_id, self.mod_id, self.file_id)
+    }
+
+    fn path((game_id, mod_id, file_id): &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods/", mod_id, "/files/", file_id)
+    }
+}
+
 impl IntoFuture for GetFile<'_> {
     type Output = Output<File>;
     type IntoFuture = ResponseFuture<File>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::GetFile {
-            game_id: self.game_id,
-            mod_id: self.mod_id,
-            file_id: self.file_id,
-        };
-        match RequestBuilder::from_route(&route).empty() {
+        match RequestBuilder::from_route2::<Self>(self.params()).empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        GetFile<'_>;
+        params(GameId::new(1), ModId::new(2), FileId::new(3))
+        route(GetFile {
+            game_id: GameId::new(1),
+            mod_id: ModId::new(2),
+            file_id: FileId::new(3),
+        })
+        path("/games/1/mods/2/files/3")
     }
 }

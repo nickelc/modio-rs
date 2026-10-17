@@ -7,6 +7,7 @@ use http::request::Builder;
 use serde::ser::Serialize;
 
 use crate::error::{self, Error};
+use crate::request::route::{Params, Route as Route2};
 use crate::response::Response;
 
 use self::body::Body;
@@ -20,6 +21,8 @@ pub use self::submit_report::SubmitReport;
 
 pub(crate) mod body;
 mod multipart;
+#[macro_use]
+mod route;
 mod routing;
 mod submit_report;
 mod util;
@@ -43,6 +46,23 @@ pub(crate) struct RequestBuilder {
 }
 
 impl RequestBuilder {
+    pub fn from_route2<T>(params: T::Params) -> Self
+    where
+        T: Route2,
+        <T as Route2>::Params: Params,
+    {
+        let mut builder = Builder::new()
+            .uri(T::path(&params).to_string())
+            .method(T::METHOD)
+            .extension(TokenRequired(T::TOKEN_REQUIRED));
+
+        if let Some(game_id) = params.game() {
+            builder = builder.extension(game_id);
+        }
+
+        Self { inner: builder }
+    }
+
     pub fn from_route(route: &Route) -> Self {
         let Parts {
             game_id,

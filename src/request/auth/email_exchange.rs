@@ -1,7 +1,10 @@
+use std::fmt;
+
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::auth::AccessToken;
 
@@ -35,15 +38,39 @@ impl<'a> EmailExchange<'a> {
     }
 }
 
+impl Route for EmailExchange<'_> {
+    type Params = ();
+
+    const METHOD: http::Method = http::Method::POST;
+    const TOKEN_REQUIRED: bool = false;
+
+    fn params(&self) -> Self::Params {}
+
+    fn path(_: &Self::Params) -> impl fmt::Display {
+        "/oauth/emailexchange"
+    }
+}
+
 impl IntoFuture for EmailExchange<'_> {
     type Output = Output<AccessToken>;
     type IntoFuture = ResponseFuture<AccessToken>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::OAuthEmailExchange;
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<Self>(()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        EmailExchange<'_>;
+        params()
+        route(OAuthEmailExchange)
+        path("/oauth/emailexchange")
     }
 }

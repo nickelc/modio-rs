@@ -1,5 +1,8 @@
+use std::fmt;
+
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::UserId;
 
@@ -15,17 +18,41 @@ impl<'a> UnmuteUser<'a> {
     }
 }
 
+impl Route for UnmuteUser<'_> {
+    type Params = UserId;
+
+    const METHOD: http::Method = http::Method::DELETE;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        self.user_id
+    }
+
+    fn path(user_id: &Self::Params) -> impl fmt::Display {
+        path!("/users/", user_id, "/mute")
+    }
+}
+
 impl IntoFuture for UnmuteUser<'_> {
     type Output = Output<NoContent>;
     type IntoFuture = ResponseFuture<NoContent>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::UnmuteUser {
-            user_id: self.user_id,
-        };
-        match RequestBuilder::from_route(&route).empty() {
+        match RequestBuilder::from_route2::<Self>(self.params()).empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        UnmuteUser<'_>;
+        params(UserId::new(1))
+        route(UnmuteUser { user_id: UserId::new(1) })
+        path("/users/1/mute")
     }
 }

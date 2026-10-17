@@ -1,7 +1,10 @@
+use std::fmt;
+
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{ArrayParams, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{ArrayParams, Output, RequestBuilder};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::{GameId, ModId};
 
@@ -67,16 +70,27 @@ impl<'a> DeleteModMedia<'a> {
     }
 }
 
+impl Route for DeleteModMedia<'_> {
+    type Params = (GameId, ModId);
+
+    const METHOD: http::Method = http::Method::DELETE;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        (self.game_id, self.mod_id)
+    }
+
+    fn path((game_id, mod_id): &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods/", mod_id, "/media")
+    }
+}
+
 impl IntoFuture for DeleteModMedia<'_> {
     type Output = Output<NoContent>;
     type IntoFuture = ResponseFuture<NoContent>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::DeleteModMedia {
-            game_id: self.game_id,
-            mod_id: self.mod_id,
-        };
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<Self>(self.params()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
@@ -87,7 +101,14 @@ impl IntoFuture for DeleteModMedia<'_> {
 mod tests {
     use serde_test::{Token, assert_ser_tokens};
 
-    use super::DeleteModMediaFields;
+    use super::*;
+
+    route_test! {
+        DeleteModMedia<'_>;
+        params(GameId::new(1), ModId::new(2))
+        route(DeleteModMedia { game_id: GameId::new(1), mod_id: ModId::new(2) })
+        path("/games/1/mods/2/media")
+    }
 
     #[test]
     pub fn serialize_fields() {

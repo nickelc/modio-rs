@@ -1,3 +1,5 @@
+use std::fmt;
+
 use std::path::Path;
 
 use serde_derive::Serialize;
@@ -5,7 +7,8 @@ use serde_derive::Serialize;
 use crate::client::Client;
 use crate::error;
 use crate::request::multipart::{Form, Part};
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::id::GameId;
 use crate::types::mods::{CommunityOptions, CreditOptions, MaturityOption, Mod};
@@ -126,15 +129,27 @@ impl<'a> AddMod<'a> {
     }
 }
 
+impl Route for AddMod<'_> {
+    type Params = GameId;
+
+    const METHOD: http::Method = http::Method::POST;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        self.game_id
+    }
+
+    fn path(game_id: &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/mods")
+    }
+}
+
 impl IntoFuture for AddMod<'_> {
     type Output = Output<Mod>;
     type IntoFuture = ResponseFuture<Mod>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::AddMod {
-            game_id: self.game_id,
-        };
-
+        let builder = RequestBuilder::from_route2::<Self>(self.params());
         let mut form = Form::new();
 
         form = form.text("name", self.fields.name.to_owned());
@@ -179,9 +194,21 @@ impl IntoFuture for AddMod<'_> {
             Err(err) => return ResponseFuture::failed(error::builder(err)),
         };
 
-        match RequestBuilder::from_route(&route).multipart(form) {
+        match builder.multipart(form) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        AddMod<'_>;
+        params(GameId::new(1))
+        route(AddMod { game_id: GameId::new(1) })
+        path("/games/1/mods")
     }
 }

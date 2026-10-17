@@ -1,8 +1,11 @@
+use std::fmt;
+
 use serde::ser::Serialize;
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::auth::AccessToken;
 
@@ -178,30 +181,38 @@ impl<'a> ExternalAuth<'a, PSN<'a>> {
     }
 }
 
-pub trait Provider {
-    fn route() -> Route;
-}
+pub trait Provider: Route<Params = ()> {}
 
-macro_rules! impl_provider {
-    ($($Type:ident: $route:expr)*) => {
-        $(impl<'a> Provider for $Type<'a> {
-            fn route() -> Route {
-                $route
+macro_rules! impl_route {
+    ($($Type:ident = $path:literal;)*) => {
+        $(
+            impl<'a> Route for $Type<'a> {
+                type Params = ();
+
+                const METHOD: http::Method = http::Method::POST;
+                const TOKEN_REQUIRED: bool = false;
+
+                fn params(&self) -> Self::Params {}
+
+                fn path(_: &Self::Params) -> impl fmt::Display {
+                    $path
+                }
             }
-        })*
+            impl Provider for $Type<'_> {}
+        )*
     };
 }
 
-impl_provider! {
-    Discord: Route::ExternalAuthDiscord
-    EpicGames: Route::ExternalAuthEpic
-    Google: Route::ExternalAuthGoogle
-    MetaQuest: Route::ExternalAuthMeta
-    OpenID: Route::ExternalAuthOpenID
-    PSN: Route::ExternalAuthPSN
-    Steam: Route::ExternalAuthSteam
-    Switch: Route::ExternalAuthSwitch
-    Xbox: Route::ExternalAuthXbox
+impl_route! {
+    Discord   = "/external/discordauth";
+    EpicGames = "/external/epicgamesauth";
+    Google    = "/external/googleauth";
+    MetaQuest = "/external/oculusauth";
+    OpenID    = "/external/openidauth";
+    PSN       = "/external/psnauth";
+    Steam     = "/external/steamauth";
+    Switch    = "/external/switchauth";
+    Xbox      = "/external/xboxauth";
 }
 
 impl<T: Serialize + Provider> IntoFuture for ExternalAuth<'_, T> {
@@ -209,10 +220,34 @@ impl<T: Serialize + Provider> IntoFuture for ExternalAuth<'_, T> {
     type IntoFuture = ResponseFuture<AccessToken>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = T::route();
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<T>(()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        Discord<'_>;
+        params()
+        route(ExternalAuthDiscord)
+        path("/external/discordauth")
+    }
+
+    #[test]
+    fn path2() {
+        assert_eq!(Discord::path(&()).to_string(), "/external/discordauth");
+        assert_eq!(EpicGames::path(&()).to_string(), "/external/epicgamesauth");
+        assert_eq!(Google::path(&()).to_string(), "/external/googleauth");
+        assert_eq!(MetaQuest::path(&()).to_string(), "/external/oculusauth");
+        assert_eq!(OpenID::path(&()).to_string(), "/external/openidauth");
+        assert_eq!(PSN::path(&()).to_string(), "/external/psnauth");
+        assert_eq!(Steam::path(&()).to_string(), "/external/steamauth");
+        assert_eq!(Switch::path(&()).to_string(), "/external/switchauth");
+        assert_eq!(Xbox::path(&()).to_string(), "/external/xboxauth");
     }
 }

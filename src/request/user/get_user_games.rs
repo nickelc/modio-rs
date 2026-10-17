@@ -1,5 +1,8 @@
+use std::fmt;
+
 use crate::client::Client;
-use crate::request::{Filter, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Filter, Output, RequestBuilder, Route as Route2};
 use crate::response::ResponseFuture;
 use crate::types::List;
 use crate::types::games::Game;
@@ -22,13 +25,25 @@ impl<'a> GetUserGames<'a> {
     }
 }
 
+impl Route for GetUserGames<'_> {
+    type Params = ();
+
+    const METHOD: http::Method = http::Method::GET;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {}
+
+    fn path(_: &Self::Params) -> impl fmt::Display {
+        "/me/games"
+    }
+}
+
 impl IntoFuture for GetUserGames<'_> {
     type Output = Output<List<Game>>;
     type IntoFuture = ResponseFuture<List<Game>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::UserGames;
-        let mut builder = RequestBuilder::from_route(&route);
+        let mut builder = RequestBuilder::from_route2::<Self>(());
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }
@@ -43,8 +58,20 @@ impl<'a> Paginate<'a> for GetUserGames<'a> {
     type Output = Game;
 
     fn paged(&'a self) -> Paginator<'a, Self::Output> {
-        let route = Route::UserGames;
+        let route = Route2::UserGames;
 
         Paginator::new(self.http, route, self.filter.clone())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        GetUserGames<'_>;
+        params()
+        route(UserGames)
+        path("/me/games")
     }
 }

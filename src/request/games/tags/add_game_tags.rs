@@ -1,7 +1,10 @@
+use std::fmt;
+
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{ArrayParams, Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{ArrayParams, Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::Message;
 use crate::types::games::TagType;
@@ -65,15 +68,27 @@ impl<'a> AddGameTags<'a> {
     }
 }
 
+impl Route for AddGameTags<'_> {
+    type Params = GameId;
+
+    const METHOD: http::Method = http::Method::POST;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {
+        self.game_id
+    }
+
+    fn path(game_id: &Self::Params) -> impl fmt::Display {
+        path!("/games/", game_id, "/tags")
+    }
+}
+
 impl IntoFuture for AddGameTags<'_> {
     type Output = Output<Message>;
     type IntoFuture = ResponseFuture<Message>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::AddGameTags {
-            game_id: self.game_id,
-        };
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<Self>(self.params()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
@@ -84,7 +99,14 @@ impl IntoFuture for AddGameTags<'_> {
 mod tests {
     use serde_test::{Token, assert_ser_tokens};
 
-    use super::{AddGameTagsFields, TagType};
+    use super::*;
+
+    route_test! {
+        AddGameTags<'_>;
+        params(GameId::new(1))
+        route(AddGameTags { game_id: GameId::new(1) })
+        path("/games/1/tags")
+    }
 
     #[test]
     pub fn serialize_fields() {

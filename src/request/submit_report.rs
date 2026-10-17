@@ -1,7 +1,10 @@
+use std::fmt;
+
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::route::Route;
+use crate::request::{Output, RequestBuilder};
 use crate::response::ResponseFuture;
 use crate::types::Message;
 use crate::types::id::ResourceId;
@@ -57,15 +60,39 @@ impl<'a> SubmitReport<'a> {
     }
 }
 
+impl Route for SubmitReport<'_> {
+    type Params = ();
+
+    const METHOD: http::Method = http::Method::POST;
+    const TOKEN_REQUIRED: bool = true;
+
+    fn params(&self) -> Self::Params {}
+
+    fn path(_: &Self::Params) -> impl fmt::Display {
+        "/report"
+    }
+}
+
 impl IntoFuture for SubmitReport<'_> {
     type Output = Output<Message>;
     type IntoFuture = ResponseFuture<Message>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let route = Route::SubmitReport;
-        match RequestBuilder::from_route(&route).form(&self.fields) {
+        match RequestBuilder::from_route2::<Self>(()).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    route_test! {
+        SubmitReport<'_>;
+        params()
+        route(SubmitReport)
+        path("/report")
     }
 }
