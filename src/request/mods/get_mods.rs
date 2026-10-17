@@ -80,7 +80,6 @@ mod tests {
     route_test! {
         GetMods<'_>;
         params(GameId::new(1))
-        route(GetMods { game_id: GameId::new(1) })
         path("/games/1/mods")
     }
 }

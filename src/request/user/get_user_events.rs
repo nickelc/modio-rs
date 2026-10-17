@@ -58,7 +58,6 @@ mod tests {
     route_test! {
         GetUserEvents<'_>;
         params()
-        route(UserEvents)
         path("/me/events")
     }
 }

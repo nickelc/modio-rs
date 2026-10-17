@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         EmailExchange<'_>;
         params()
-        route(OAuthEmailExchange)
         path("/oauth/emailexchange")
     }
 }

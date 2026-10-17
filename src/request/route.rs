@@ -37,28 +37,10 @@ macro_rules! internal_path {
 
 #[cfg(test)]
 macro_rules! route_test {
-    (params($($params:tt)*)) => { ($($params)*) };
-    (route($($Variant:tt)+)) => { $crate::request::routing::Route::$($Variant)+ };
-    ($Type:ty; params($($params:tt)*) route($($route:tt)+) path($path:literal)) => {
-        #[test]
-        fn route() {
-            let params = route_test!(params($($params)*));
-            let route = route_test!(route($($route)*));
-            let $crate::request::routing::Parts {
-                method,
-                path,
-                token_required,
-                ..
-            } = route.into_parts();
-
-            assert_eq!(<$Type>::METHOD, method);
-            assert_eq!(<$Type>::TOKEN_REQUIRED, token_required);
-            assert_eq!(<$Type>::path(&params).to_string(), path.to_string());
-        }
-
+    ($Type:ty; params($($params:tt)*) path($path:literal)) => {
         #[test]
         fn path() {
-            let params = route_test!(params($($params)*));
+            let params = ($($params)*);
             assert_eq!(<$Type>::path(&params).to_string(), $path);
         }
     };

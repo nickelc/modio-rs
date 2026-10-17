@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetUserFiles<'_>;
         params()
-        route(UserFiles)
         path("/me/files")
     }
 }

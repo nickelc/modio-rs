@@ -94,7 +94,6 @@ mod tests {
     route_test! {
         AddGameMedia<'_>;
         params(GameId::new(1))
-        route(AddGameMedia { game_id: GameId::new(1) })
         path("/games/1/media")
     }
 }

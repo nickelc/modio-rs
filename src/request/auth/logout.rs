@@ -47,7 +47,6 @@ mod tests {
     route_test! {
         Logout<'_>;
         params()
-        route(OAuthLogout)
         path("/oauth/logout")
     }
 }

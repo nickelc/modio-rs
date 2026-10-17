@@ -230,15 +230,8 @@ impl<T: Serialize + Provider> IntoFuture for ExternalAuth<'_, T> {
 mod tests {
     use super::*;
 
-    route_test! {
-        Discord<'_>;
-        params()
-        route(ExternalAuthDiscord)
-        path("/external/discordauth")
-    }
-
     #[test]
-    fn path2() {
+    fn path() {
         assert_eq!(Discord::path(&()).to_string(), "/external/discordauth");
         assert_eq!(EpicGames::path(&()).to_string(), "/external/epicgamesauth");
         assert_eq!(Google::path(&()).to_string(), "/external/googleauth");

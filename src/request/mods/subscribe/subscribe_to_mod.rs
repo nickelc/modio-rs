@@ -57,7 +57,6 @@ mod tests {
     route_test! {
         SubscribeToMod<'_>;
         params(GameId::new(1), ModId::new(2))
-        route(SubscribeToMod { game_id: GameId::new(1), mod_id: ModId::new(2) })
         path("/games/1/mods/2/subscribe")
     }
 }

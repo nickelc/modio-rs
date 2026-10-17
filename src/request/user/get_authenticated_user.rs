@@ -48,7 +48,6 @@ mod tests {
     route_test! {
         GetAuthenticatedUser<'_>;
         params()
-        route(UserAuthenticated)
         path("/me")
     }
 }

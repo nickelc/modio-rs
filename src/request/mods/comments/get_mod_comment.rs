@@ -65,11 +65,6 @@ mod tests {
     route_test! {
         GetModComment<'_>;
         params(GameId::new(1), ModId::new(2), CommentId::new(3))
-        route(GetModComment {
-            game_id: GameId::new(1),
-            mod_id: ModId::new(2),
-            comment_id: CommentId::new(3),
-        })
         path("/games/1/mods/2/comments/3")
     }
 }

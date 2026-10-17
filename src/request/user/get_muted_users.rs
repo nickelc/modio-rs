@@ -68,7 +68,6 @@ mod tests {
     route_test! {
         GetMutedUsers<'_>;
         params()
-        route(UserMuted)
         path("/me/users/muted")
     }
 }

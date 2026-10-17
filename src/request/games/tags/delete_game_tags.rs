@@ -91,7 +91,6 @@ mod tests {
     route_test! {
         DeleteGameTags<'_>;
         params(GameId::new(1))
-        route(DeleteGameTags { game_id: GameId::new(1) })
         path("/games/1/tags")
     }
 

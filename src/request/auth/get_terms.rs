@@ -48,7 +48,6 @@ mod tests {
     route_test! {
         GetTerms<'_>;
         params()
-        route(Terms)
         path("/authenticate/terms")
     }
 }

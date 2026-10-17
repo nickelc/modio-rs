@@ -207,7 +207,6 @@ mod tests {
     route_test! {
         AddMod<'_>;
         params(GameId::new(1))
-        route(AddMod { game_id: GameId::new(1) })
         path("/games/1/mods")
     }
 }

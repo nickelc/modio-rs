@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetModTeamMembers<'_>;
         params(GameId::new(1), ModId::new(2))
-        route(GetModTeamMembers { game_id: GameId::new(1), mod_id: ModId::new(2) })
         path("/games/1/mods/2/team")
     }
 }

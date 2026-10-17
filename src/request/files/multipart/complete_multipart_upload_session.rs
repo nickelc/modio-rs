@@ -64,11 +64,6 @@ mod tests {
     route_test! {
         CompleteMultipartUploadSession<'_>;
         params(GameId::new(1), ModId::new(2), UploadId::nil())
-        route(CompleteMultipartUploadSession {
-            game_id: GameId::new(1),
-            mod_id: ModId::new(2),
-            upload_id: UploadId::nil(),
-        })
         path("/games/1/mods/2/files/multipart/complete?upload_id=00000000-0000-0000-0000-000000000000")
     }
 }

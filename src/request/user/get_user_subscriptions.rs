@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetUserSubscriptions<'_>;
         params()
-        route(UserSubscriptions)
         path("/me/subscribed")
     }
 }

@@ -92,7 +92,6 @@ mod tests {
     route_test! {
         GetGames<'_>;
         params(Some(true))
-        route(GetGames { show_hidden_tags: Some(true) })
         path("/games?show_hidden_tags=true")
     }
 }

@@ -59,7 +59,6 @@ mod tests {
     route_test! {
         EmailRequest<'_>;
         params()
-        route(OAuthEmailRequest)
         path("/oauth/emailrequest")
     }
 }

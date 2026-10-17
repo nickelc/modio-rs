@@ -70,7 +70,6 @@ mod tests {
     route_test! {
         GetGame<'_>;
         params(GameId::new(1), Some(true))
-        route(GetGame { id: GameId::new(1), show_hidden_tags: Some(true) })
         path("/games/1?show_hidden_tags=true")
     }
 

@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetUserRatings<'_>;
         params()
-        route(UserRatings)
         path("/me/ratings")
     }
 }

@@ -91,7 +91,6 @@ mod tests {
     route_test! {
         SubmitReport<'_>;
         params()
-        route(SubmitReport)
         path("/report")
     }
 }

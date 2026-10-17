@@ -51,7 +51,6 @@ mod tests {
     route_test! {
         MuteUser<'_>;
         params(UserId::new(1))
-        route(MuteUser { user_id: UserId::new(1) })
         path("/users/1/mute")
     }
 }

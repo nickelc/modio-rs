@@ -16,7 +16,6 @@ mod builder;
 mod multipart;
 #[macro_use]
 pub(crate) mod route;
-mod routing;
 mod submit_report;
 mod util;
 

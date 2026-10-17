@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetUserGames<'_>;
         params()
-        route(UserGames)
         path("/me/games")
     }
 }

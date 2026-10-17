@@ -63,11 +63,6 @@ mod tests {
     route_test! {
         DeleteFile<'_>;
         params(GameId::new(1), ModId::new(2), FileId::new(3))
-        route(DeleteFile {
-            game_id: GameId::new(1),
-            mod_id: ModId::new(2),
-            file_id: FileId::new(3),
-        })
         path("/games/1/mods/2/files/3")
     }
 }

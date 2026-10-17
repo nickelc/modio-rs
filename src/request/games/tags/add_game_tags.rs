@@ -103,7 +103,6 @@ mod tests {
     route_test! {
         AddGameTags<'_>;
         params(GameId::new(1))
-        route(AddGameTags { game_id: GameId::new(1) })
         path("/games/1/tags")
     }
 

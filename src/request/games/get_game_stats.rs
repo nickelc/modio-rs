@@ -52,7 +52,6 @@ mod tests {
     route_test! {
         GetGameStats<'_>;
         params(GameId::new(1))
-        route(GetGameStats { game_id: GameId::new(1) })
         path("/games/1/stats")
     }
 }

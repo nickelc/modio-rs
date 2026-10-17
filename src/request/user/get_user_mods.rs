@@ -69,7 +69,6 @@ mod tests {
     route_test! {
         GetUserMods<'_>;
         params()
-        route(UserMods)
         path("/me/mods")
     }
 }

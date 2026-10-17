@@ -65,7 +65,6 @@ mod tests {
     route_test! {
         RenameGameTag<'_>;
         params(GameId::new(1))
-        route(RenameGameTags { game_id: GameId::new(1) })
         path("/games/1/tags/rename")
     }
 }
