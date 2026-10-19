@@ -7,13 +7,12 @@ use http::request::Builder;
 use serde::ser::Serialize;
 
 use crate::error::{self, Error};
-use crate::request::route::{Params, Route as Route2};
 use crate::response::Response;
 
 use self::body::Body;
 use self::multipart::Form;
-use self::routing::Parts;
-pub(crate) use self::routing::Route;
+pub(crate) use self::route::Route;
+use self::route::{Params, Parts};
 use self::util::ArrayParams;
 
 pub use self::filter::Filter;
@@ -22,7 +21,7 @@ pub use self::submit_report::SubmitReport;
 pub(crate) mod body;
 mod multipart;
 #[macro_use]
-mod route;
+pub(crate) mod route;
 mod routing;
 mod submit_report;
 mod util;
@@ -46,38 +45,31 @@ pub(crate) struct RequestBuilder {
 }
 
 impl RequestBuilder {
-    pub fn from_route2<T>(params: T::Params) -> Self
+    #[inline]
+    pub fn from_route<T>(route: &T) -> Self
     where
-        T: Route2,
-        <T as Route2>::Params: Params,
+        T: Route,
+        T::Params: Params,
     {
-        let mut builder = Builder::new()
-            .uri(T::path(&params).to_string())
-            .method(T::METHOD)
-            .extension(TokenRequired(T::TOKEN_REQUIRED));
-
-        if let Some(game_id) = params.game() {
-            builder = builder.extension(game_id);
-        }
-
-        Self { inner: builder }
+        let parts = route.as_parts();
+        Self::from_parts(&parts)
     }
 
-    pub fn from_route(route: &Route) -> Self {
-        let Parts {
-            game_id,
-            method,
+    pub fn from_parts(
+        Parts {
             path,
+            method,
             token_required,
-        } = route.into_parts();
-
+            game_id,
+        }: &Parts,
+    ) -> Self {
         let mut builder = Builder::new()
             .uri(path)
             .method(method)
-            .extension(TokenRequired(token_required));
+            .extension(TokenRequired(*token_required));
 
         if let Some(game_id) = game_id {
-            builder = builder.extension(game_id);
+            builder = builder.extension(*game_id);
         }
 
         Self { inner: builder }

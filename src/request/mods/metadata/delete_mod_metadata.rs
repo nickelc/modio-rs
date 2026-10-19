@@ -3,8 +3,7 @@ use std::fmt;
 use std::collections::BTreeMap;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{ArrayParams, Output, RequestBuilder};
+use crate::request::{ArrayParams, Output, RequestBuilder, Route};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::MetadataMap;
@@ -79,7 +78,7 @@ impl IntoFuture for DeleteModMetadata<'_> {
     fn into_future(self) -> Self::IntoFuture {
         let metadata = self.fields.flatten();
         let form = ArrayParams::new("metadata[]", &metadata);
-        match RequestBuilder::from_route2::<Self>(self.params()).form(&form) {
+        match RequestBuilder::from_route(&self).form(&form) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

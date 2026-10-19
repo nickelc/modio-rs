@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::Statistics;
@@ -44,7 +43,7 @@ impl IntoFuture for GetModStats<'_> {
     type IntoFuture = ResponseFuture<Statistics>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route2::<Self>(self.params()).empty() {
+        match RequestBuilder::from_route(&self).empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

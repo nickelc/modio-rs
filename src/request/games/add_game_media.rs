@@ -4,8 +4,7 @@ use std::path::Path;
 
 use crate::client::Client;
 use crate::request::multipart::{Form, Part};
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::Message;
 use crate::types::id::GameId;
@@ -69,7 +68,7 @@ impl IntoFuture for AddGameMedia<'_> {
     type IntoFuture = ResponseFuture<Message>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let builder = RequestBuilder::from_route2::<Self>(self.params());
+        let builder = RequestBuilder::from_route(&self);
         let mut form = Form::new();
         if let Some(value) = self.logo {
             form = form.part("logo", value);

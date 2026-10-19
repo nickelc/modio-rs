@@ -3,8 +3,7 @@ use std::fmt;
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{ArrayParams, Output, RequestBuilder};
+use crate::request::{ArrayParams, Output, RequestBuilder, Route};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::{GameId, ModId};
 
@@ -66,7 +65,7 @@ impl IntoFuture for DeleteModTags<'_> {
     type IntoFuture = ResponseFuture<NoContent>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route2::<Self>(self.params()).form(&self.fields) {
+        match RequestBuilder::from_route(&self).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

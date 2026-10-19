@@ -7,8 +7,7 @@ use serde_derive::Serialize;
 use crate::client::Client;
 use crate::error;
 use crate::request::multipart::{Form, Part};
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::id::GameId;
 use crate::types::mods::{CommunityOptions, CreditOptions, MaturityOption, Mod};
@@ -149,7 +148,7 @@ impl IntoFuture for AddMod<'_> {
     type IntoFuture = ResponseFuture<Mod>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let builder = RequestBuilder::from_route2::<Self>(self.params());
+        let builder = RequestBuilder::from_route(&self);
         let mut form = Form::new();
 
         form = form.text("name", self.fields.name.to_owned());

@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Filter, Output, RequestBuilder, Route as Route2};
+use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::List;
 use crate::types::files::File;
@@ -43,7 +42,7 @@ impl IntoFuture for GetUserFiles<'_> {
     type IntoFuture = ResponseFuture<List<File>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let mut builder = RequestBuilder::from_route2::<Self>(());
+        let mut builder = RequestBuilder::from_route(&self);
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }
@@ -58,9 +57,8 @@ impl<'a> Paginate<'a> for GetUserFiles<'a> {
     type Output = File;
 
     fn paged(&'a self) -> Paginator<'a, Self::Output> {
-        let route = Route2::UserFiles;
-
-        Paginator::new(self.http, route, self.filter.clone())
+        let parts = self.as_parts();
+        Paginator::new(self.http, parts, self.filter.clone())
     }
 }
 

@@ -72,6 +72,31 @@ pub trait Route {
     fn params(&self) -> Self::Params;
 
     fn path(params: &Self::Params) -> impl fmt::Display;
+
+    fn as_parts(&self) -> Parts
+    where
+        <Self as Route>::Params: Params,
+    {
+        let params = self.params();
+        let path = Self::path(&params).to_string();
+        let method = Self::METHOD;
+        let token_required = Self::TOKEN_REQUIRED;
+        let game_id = params.game();
+
+        Parts {
+            path,
+            method,
+            token_required,
+            game_id,
+        }
+    }
+}
+
+pub struct Parts {
+    pub path: String,
+    pub method: Method,
+    pub token_required: bool,
+    pub game_id: Option<GameId>,
 }
 
 pub trait Params {

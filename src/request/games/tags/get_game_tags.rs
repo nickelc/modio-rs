@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder, Route as Route2};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::List;
 use crate::types::games::TagOption;
@@ -59,7 +58,7 @@ impl IntoFuture for GetGameTags<'_> {
     type IntoFuture = ResponseFuture<List<TagOption>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route2::<Self>(self.params()).empty() {
+        match RequestBuilder::from_route(&self).empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
@@ -70,12 +69,8 @@ impl<'a> Paginate<'a> for GetGameTags<'a> {
     type Output = TagOption;
 
     fn paged(&'a self) -> Paginator<'a, Self::Output> {
-        let route = Route2::GetGameTags {
-            game_id: self.game_id,
-            show_hidden_tags: self.show_hidden_tags,
-        };
-
-        Paginator::new(self.http, route, None)
+        let parts = self.as_parts();
+        Paginator::new(self.http, parts, None)
     }
 }
 

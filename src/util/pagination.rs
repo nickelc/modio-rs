@@ -4,7 +4,8 @@ use std::vec::IntoIter;
 
 use serde::de::DeserializeOwned;
 
-use crate::request::{Filter, RequestBuilder, Route};
+use crate::request::route::Parts;
+use crate::request::{Filter, RequestBuilder};
 use crate::response::BodyError;
 use crate::types::List;
 use crate::{Client, Error};
@@ -39,7 +40,7 @@ pub trait Paginate<'a>: private::Sealed {
 
 pub struct Paginator<'a, T> {
     http: &'a Client,
-    route: Route,
+    parts: Parts,
     filter: Filter,
     state: State,
     phantom: PhantomData<T>,
@@ -90,10 +91,10 @@ enum State {
 }
 
 impl<'a, T: DeserializeOwned + Unpin> Paginator<'a, T> {
-    pub(crate) fn new(http: &'a Client, route: Route, filter: Option<Filter>) -> Self {
+    pub(crate) fn new(http: &'a Client, parts: Parts, filter: Option<Filter>) -> Self {
         Self {
             http,
-            route,
+            parts,
             filter: filter.unwrap_or_default(),
             state: State::Start,
             phantom: PhantomData,
@@ -111,7 +112,7 @@ impl<'a, T: DeserializeOwned + Unpin> Paginator<'a, T> {
             State::Completed => return Ok(None),
         };
 
-        let req = RequestBuilder::from_route(&self.route)
+        let req = RequestBuilder::from_parts(&self.parts)
             .filter(filter)
             .empty()
             .map_err(PaginateError::Request)?;

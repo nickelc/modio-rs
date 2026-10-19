@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::{NoContent, ResponseFuture};
 use crate::types::id::{CommentId, GameId, ModId};
 
@@ -51,7 +50,7 @@ impl IntoFuture for DeleteModComment<'_> {
     type IntoFuture = ResponseFuture<NoContent>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route2::<Self>(self.params()).empty() {
+        match RequestBuilder::from_route(&self).empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

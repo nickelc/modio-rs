@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Filter, Output, RequestBuilder};
+use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::List;
 use crate::types::id::{GameId, ModId};
@@ -52,7 +51,7 @@ impl IntoFuture for GetModTeamMembers<'_> {
     type IntoFuture = ResponseFuture<List<TeamMember>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let mut builder = RequestBuilder::from_route2::<Self>(self.params());
+        let mut builder = RequestBuilder::from_route(&self);
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }

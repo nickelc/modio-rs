@@ -7,8 +7,7 @@ use serde_derive::Serialize;
 use crate::client::Client;
 use crate::error;
 use crate::request::multipart::{Form, Part};
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::File;
 use crate::types::id::{GameId, ModId};
@@ -109,7 +108,7 @@ impl IntoFuture for AddFile<'_> {
     type IntoFuture = ResponseFuture<File>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let builder = RequestBuilder::from_route2::<Self>(self.params());
+        let builder = RequestBuilder::from_route(&self);
         let mut form = Form::new();
         if let Some(value) = self.filedata {
             form = form.part("filedata", value);

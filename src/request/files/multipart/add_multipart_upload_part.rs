@@ -5,8 +5,7 @@ use futures_util::TryStream;
 use http::header::CONTENT_RANGE;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::multipart::{UploadId, UploadPart};
 use crate::types::id::{GameId, ModId};
@@ -85,8 +84,7 @@ where
 
     fn into_future(self) -> Self::IntoFuture {
         let range = self.range.to_string();
-        let builder =
-            RequestBuilder::from_route2::<Self>(self.params()).header(CONTENT_RANGE, range);
+        let builder = RequestBuilder::from_route(&self).header(CONTENT_RANGE, range);
         match builder.stream(self.stream) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),

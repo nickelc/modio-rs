@@ -1,8 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Filter, Output, RequestBuilder};
+use crate::request::{Filter, Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::{Event, List};
 
@@ -41,7 +40,7 @@ impl IntoFuture for GetUserEvents<'_> {
     type IntoFuture = ResponseFuture<List<Event>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let mut builder = RequestBuilder::from_route2::<Self>(());
+        let mut builder = RequestBuilder::from_route(&self);
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }

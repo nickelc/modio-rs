@@ -3,8 +3,7 @@ use std::fmt;
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::route::Route;
-use crate::request::{Output, RequestBuilder};
+use crate::request::{Output, RequestBuilder, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::multipart::UploadSession;
 use crate::types::id::{GameId, ModId};
@@ -72,7 +71,7 @@ impl IntoFuture for CreateMultipartUploadSession<'_> {
     type IntoFuture = ResponseFuture<UploadSession>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route2::<Self>(self.params()).form(&self.fields) {
+        match RequestBuilder::from_route(&self).form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
