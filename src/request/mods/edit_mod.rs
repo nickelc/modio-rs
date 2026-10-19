@@ -3,7 +3,7 @@ use std::fmt;
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::id::{GameId, ModId};
 use crate::types::mods::{CommunityOptions, CreditOptions, MaturityOption, Mod};
@@ -156,7 +156,7 @@ impl IntoFuture for EditMod<'_> {
     type IntoFuture = ResponseFuture<Mod>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route(&self).form(&self.fields) {
+        match self.create_request().form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

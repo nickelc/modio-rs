@@ -5,7 +5,7 @@ use serde_derive::Serialize;
 use crate::client::Client;
 use crate::error;
 use crate::request::multipart::{Form, Part};
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::File;
 use crate::types::files::multipart::UploadId;
@@ -101,7 +101,7 @@ impl IntoFuture for AddMultipartUploadFile<'_> {
     type IntoFuture = ResponseFuture<File>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let builder = RequestBuilder::from_route(&self);
+        let builder = self.create_request();
         let mut form = Form::new();
         form = form.text("upload_id", self.fields.upload_id.to_string());
 

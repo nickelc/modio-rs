@@ -1,7 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::{Filter, Output, RequestBuilder, Route};
+use crate::request::{Filter, Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::{List, User};
 use crate::util::{Paginate, Paginator};
@@ -41,7 +41,7 @@ impl IntoFuture for GetMutedUsers<'_> {
     type IntoFuture = ResponseFuture<List<User>>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let mut builder = RequestBuilder::from_route(&self);
+        let mut builder = self.create_request();
         if let Some(filter) = self.filter {
             builder = builder.filter(filter);
         }

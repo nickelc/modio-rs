@@ -2,6 +2,7 @@ use std::fmt;
 
 use http::Method;
 
+use crate::request::RequestBuilder;
 use crate::types::id::{GameId, UserId};
 
 macro_rules! path {
@@ -89,6 +90,16 @@ pub trait Route {
             token_required,
             game_id,
         }
+    }
+
+    #[inline]
+    fn create_request(&self) -> RequestBuilder
+    where
+        Self: Sized,
+        <Self as Route>::Params: Params,
+    {
+        let parts = self.as_parts();
+        RequestBuilder::from_parts(&parts)
     }
 }
 

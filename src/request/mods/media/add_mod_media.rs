@@ -5,7 +5,7 @@ use std::path::Path;
 
 use crate::client::Client;
 use crate::request::multipart::{Form, Part};
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::Message;
 use crate::types::id::{GameId, ModId};
@@ -108,7 +108,7 @@ impl IntoFuture for AddModMedia<'_> {
     type IntoFuture = ResponseFuture<Message>;
 
     fn into_future(self) -> Self::IntoFuture {
-        let builder = RequestBuilder::from_route(&self);
+        let builder = self.create_request();
         let mut form = Form::new();
 
         if let Some(sync) = self.fields.sync {

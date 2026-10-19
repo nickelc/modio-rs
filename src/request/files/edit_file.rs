@@ -3,7 +3,7 @@ use std::fmt;
 use serde_derive::Serialize;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::File;
 use crate::types::id::{FileId, GameId, ModId};
@@ -91,7 +91,7 @@ impl IntoFuture for EditFile<'_> {
     type IntoFuture = ResponseFuture<File>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route(&self).form(&self.fields) {
+        match self.create_request().form(&self.fields) {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

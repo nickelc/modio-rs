@@ -1,7 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::id::{CommentId, GameId, ModId};
 use crate::types::mods::Comment;
@@ -51,7 +51,7 @@ impl IntoFuture for GetModComment<'_> {
     type IntoFuture = ResponseFuture<Comment>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route(&self).empty() {
+        match self.create_request().empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }

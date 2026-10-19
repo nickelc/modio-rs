@@ -1,7 +1,7 @@
 use std::fmt;
 
 use crate::client::Client;
-use crate::request::{Output, RequestBuilder, Route};
+use crate::request::{Output, Route};
 use crate::response::ResponseFuture;
 use crate::types::files::multipart::{UploadId, UploadSession};
 use crate::types::id::{GameId, ModId};
@@ -50,7 +50,7 @@ impl IntoFuture for CompleteMultipartUploadSession<'_> {
     type IntoFuture = ResponseFuture<UploadSession>;
 
     fn into_future(self) -> Self::IntoFuture {
-        match RequestBuilder::from_route(&self).empty() {
+        match self.create_request().empty() {
             Ok(req) => self.http.request(req),
             Err(err) => ResponseFuture::failed(err),
         }
