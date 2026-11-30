@@ -129,7 +129,7 @@ mod tests {
             ],
         );
 
-        let qs = serde_urlencoded::to_string(&fields).unwrap();
+        let qs = serde_html_form::to_string(&fields).unwrap();
         assert_eq!("name=aaa&type=checkboxes&tags%5B%5D=bbb&tags%5B%5D=ccc", qs);
     }
 }

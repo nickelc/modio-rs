@@ -145,7 +145,7 @@ impl<'a> UriBuilder<'a> {
 
     fn filter(&mut self, filter: &Filter) -> Result<(), Error> {
         filter
-            .serialize(serde_urlencoded::Serializer::new(&mut self.serializer))
+            .serialize(serde_html_form::Serializer::new(&mut self.serializer))
             .map_err(error::request)?;
 
         Ok(())

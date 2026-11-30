@@ -101,7 +101,7 @@ mod tests {
             ],
         );
 
-        let qs = serde_urlencoded::to_string(&fields).unwrap();
+        let qs = serde_html_form::to_string(&fields).unwrap();
         assert_eq!("tags%5B%5D=aaa&tags%5B%5D=bbb", qs);
     }
 }

@@ -125,7 +125,7 @@ mod tests {
             ],
         );
 
-        let qs = serde_urlencoded::to_string(&params).unwrap();
+        let qs = serde_html_form::to_string(&params).unwrap();
         assert_eq!(
             "metadata%5B%5D=aaa%3Abbb&metadata%5B%5D=aaa%3Accc&metadata%5B%5D=ddd%3Aeee&metadata%5B%5D=ddd%3Afff",
             qs

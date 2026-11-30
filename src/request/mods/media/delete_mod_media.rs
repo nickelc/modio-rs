@@ -134,7 +134,7 @@ mod tests {
             ],
         );
 
-        let qs = serde_urlencoded::to_string(&fields).unwrap();
+        let qs = serde_html_form::to_string(&fields).unwrap();
         assert_eq!(
             "images%5B%5D=aaa&images%5B%5D=bbb&sketchfab%5B%5D=ccc&sketchfab%5B%5D=ddd",
             qs

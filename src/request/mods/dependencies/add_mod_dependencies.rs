@@ -115,7 +115,7 @@ mod tests {
             ],
         );
 
-        let qs = serde_urlencoded::to_string(&fields).unwrap();
+        let qs = serde_html_form::to_string(&fields).unwrap();
         assert_eq!("dependencies%5B%5D=1&dependencies%5B%5D=2&sync=true", qs);
     }
 }

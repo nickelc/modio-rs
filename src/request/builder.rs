@@ -69,7 +69,7 @@ impl RequestBuilder {
     }
 
     pub fn form<T: Serialize>(self, form: &T) -> Result<Request, Error> {
-        let body = serde_urlencoded::to_string(form).map_err(error::builder)?;
+        let body = serde_html_form::to_string(form).map_err(error::builder)?;
         let builder = self.inner.header(
             CONTENT_TYPE,
             HeaderValue::from_static("application/x-www-form-urlencoded"),
