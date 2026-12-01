@@ -138,12 +138,13 @@ impl<T> fmt::Debug for Id<T> {
         f.write_str("Id")?;
 
         let name = std::any::type_name::<T>();
-        if let Some(pos) = name.rfind("::") {
-            if let Some(marker) = name.get(pos + 2..) {
-                f.write_char('<')?;
-                f.write_str(marker)?;
-                f.write_char('>')?;
-            }
+
+        if let Some(pos) = name.rfind("::")
+            && let Some(marker) = name.get(pos + 2..)
+        {
+            f.write_char('<')?;
+            f.write_str(marker)?;
+            f.write_char('>')?;
         }
 
         f.write_char('(')?;
@@ -256,6 +257,14 @@ mod tests {
 
     use super::Id;
     use super::marker::*;
+
+    #[test]
+    fn fmt_debug() {
+        assert_eq!(
+            "Id<GameMarker>(1)",
+            format!("{:?}", Id::<GameMarker>::new(1))
+        );
+    }
 
     #[test]
     fn from_str() {
