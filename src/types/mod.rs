@@ -214,9 +214,12 @@ newtype_enum! {
         const PS5           = b"ps5";
         const SOURCE        = b"source";
         const SWITCH        = b"switch";
+        const SWITCH2       = b"switch2";
         const XBOX_ONE      = b"xboxone";
         const XBOX_SERIES_X = b"xboxseriesx";
         const OCULUS        = b"oculus";
+        const LINUX_SERVER  = b"linuxserver";
+        const WINDOWS_SERVER = b"windowsserver";
     }
 
     /// See the [mod.io docs](https://docs.mod.io/restapiref/#targeting-a-portal) for more information.
