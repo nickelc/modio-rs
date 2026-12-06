@@ -117,6 +117,18 @@ bitflags! {
         const ALLOW_MOD_DEPENDENCIES = 1024;
         /// Allow comments on guides.
         const ALLOW_GUIDE_COMMENTS   = 2048;
+        /// Show UGC permissions,
+        const SHOW_UGC_PERMISSIONS   = 4096;
+        /// Allow collections.
+        const ALLOW_COLLECTIONS      = 8192;
+        /// Allow comments on collections.
+        const ALLOW_COLLECTION_COMMENTS = 16384;
+        /// Allow mod comments to be downvoted.
+        const ALLOW_MOD_COMMENTS_TO_BE_DOWNVOTED   = 32768;
+        /// Allow guide comments to be downvoted.
+        const ALLOW_GUIDE_COMMENTS_TO_BE_DOWNVOTED = 65536;
+        /// Allow mod preview invitations.
+        const ALLOW_MOD_PREVIEW_INVITATIONS = 262144;
     }
 
     /// Level of API access allowed by a game.

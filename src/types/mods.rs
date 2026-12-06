@@ -69,6 +69,8 @@ bitflags! {
         const PREVIEW_URLS = 128;
         /// Allow mod dependencies
         const ALLOW_DEPENDENCIES = 1024;
+        /// Allow mod in collections.
+        const ALLOW_MOD_IN_COLLECTIONS = 131072;
     }
 
     /// Maturity options a mod can be flagged.
