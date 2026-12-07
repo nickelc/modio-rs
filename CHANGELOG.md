@@ -1,3 +1,17 @@
+### v0.15.0 (2026-12-07)
+
+* Use `aws-lc-sys` as crypto provider for `rustls`.
+* Add support for the mod dependants endpoint.
+* Add new community options flags for games and mods.
+* Add new target platform values.
+* Replace custom filter methods with a builder.
+* Add separate filter trait for `Fulltext` filter.
+  The filter now implements `Contains::contains(value)` instead of `Eq::eq(value)`.
+* Merge filter traits with their counterparts.
+* Better names for the `In` filter trait methods
+  - `In::_in(values)` -> `In::eq_any(values)`
+  - `In::not_in(values)` -> `In::ne_all(values)`
+
 ### v0.14.2 (2025-12-21)
 
 * Increase size of community options for the new undocumented flags.
