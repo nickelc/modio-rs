@@ -99,6 +99,9 @@ jobs:
       - name: Install cargo-minimal-versions
         uses: taiki-e/install-action@cargo-minimal-versions
 
+      - name: Force newer `rustls` version
+        run: cargo add rustls@0.23.48
+
       - name: Check minimal versions
         run: cargo minimal-versions check --no-default-features --features rustls-webpki-roots
 
